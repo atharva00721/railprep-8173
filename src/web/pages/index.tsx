@@ -223,8 +223,22 @@ const HeroSection = () => (
       className="absolute inset-0 bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: "url('./train-hero-background-yAYstdyxicVFVw8N5Uhhe.png')" }}
     />
-    {/* Pink overlay to maintain branding */}
-    <div className="absolute inset-0 bg-gradient-to-b from-[#E54B7A]/60 via-[#F58FB0]/50 to-white/95" />
+    {/* Lighter pink overlay with subtle tint */}
+    <div className="absolute inset-0 bg-gradient-to-b from-[#E54B7A]/25 via-[#F58FB0]/20 to-transparent" />
+    {/* Grainy texture overlay for premium film-like quality */}
+    <div 
+      className="absolute inset-0 opacity-[0.35] mix-blend-overlay pointer-events-none"
+      style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+      }}
+    />
+    {/* Smooth gradient transition to white - extended for seamless blend */}
+    <div 
+      className="absolute inset-x-0 bottom-0 h-80"
+      style={{
+        background: 'linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.3) 25%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.85) 75%, white 100%)'
+      }}
+    />
     
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="text-center mb-8">
