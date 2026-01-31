@@ -1,4 +1,87 @@
-import { useState } from "react";
+import { useState, useEffect, useRef, ReactNode } from "react";
+
+// Scroll Animation Hook - triggers once when element enters viewport
+const useScrollAnimation = (threshold = 0.1) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect(); // Only animate once
+        }
+      },
+      { threshold, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return { ref, isVisible };
+};
+
+// Animated wrapper component for scroll reveal
+interface AnimatedProps {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}
+
+const Animated = ({ children, delay = 0, className = '' }: AnimatedProps) => {
+  const { ref, isVisible } = useScrollAnimation();
+
+  return (
+    <div
+      ref={ref}
+      className={`transition-all duration-700 ease-out ${className}`}
+      style={{
+        transitionDelay: `${delay}ms`,
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+        filter: isVisible ? 'blur(0px)' : 'blur(8px)',
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+// Stagger container for groups of items
+interface StaggerContainerProps {
+  children: ReactNode[];
+  baseDelay?: number;
+  staggerDelay?: number;
+  className?: string;
+}
+
+const StaggerContainer = ({ children, baseDelay = 0, staggerDelay = 100, className = '' }: StaggerContainerProps) => {
+  const { ref, isVisible } = useScrollAnimation();
+
+  return (
+    <div ref={ref} className={className}>
+      {children.map((child, index) => (
+        <div
+          key={index}
+          className="transition-all duration-700 ease-out"
+          style={{
+            transitionDelay: `${baseDelay + index * staggerDelay}ms`,
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+            filter: isVisible ? 'blur(0px)' : 'blur(8px)',
+          }}
+        >
+          {child}
+        </div>
+      ))}
+    </div>
+  );
+};
 
 // Icons
 const SparkleIcon = () => (
@@ -446,46 +529,49 @@ const HeroSection = () => (
 const AIDoubtSection = () => (
   <section id="courses" className="py-20 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-16">
-        AI-Powered Doubt Solving<br />for Railway Exams
-      </h2>
+      <Animated>
+        <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-16">
+          AI-Powered Doubt Solving<br />for Railway Exams
+        </h2>
+      </Animated>
 
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* Features List */}
-        <div className="space-y-8">
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
-              <BrainIcon />
+        <StaggerContainer className="space-y-8" staggerDelay={150}>
+          {[
+            <div className="flex gap-4">
+              <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
+                <BrainIcon />
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#121212] mb-2">24/7 AI Tutor</h3>
+                <p className="text-gray-600 text-sm">Get instant answers to your doubts anytime. Our AI tutor understands railway exam patterns and explains concepts in Hindi & English.</p>
+              </div>
+            </div>,
+            <div className="flex gap-4">
+              <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
+                <TargetIcon />
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#121212] mb-2">Instant Doubt Resolution</h3>
+                <p className="text-gray-600 text-sm">Ask questions via text, voice, or image. Get step-by-step solutions with detailed explanations for GK, Math, Reasoning & more.</p>
+              </div>
+            </div>,
+            <div className="flex gap-4">
+              <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
+                <ChartIcon />
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#121212] mb-2">Exam Pattern Analysis</h3>
+                <p className="text-gray-600 text-sm">AI analyzes previous year papers and identifies high-weightage topics. Focus on what matters most for RRB NTPC, Group D, ALP, JE exams.</p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-semibold text-[#121212] mb-2">24/7 AI Tutor</h3>
-              <p className="text-gray-600 text-sm">Get instant answers to your doubts anytime. Our AI tutor understands railway exam patterns and explains concepts in Hindi & English.</p>
-            </div>
-          </div>
-
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
-              <TargetIcon />
-            </div>
-            <div>
-              <h3 className="font-semibold text-[#121212] mb-2">Instant Doubt Resolution</h3>
-              <p className="text-gray-600 text-sm">Ask questions via text, voice, or image. Get step-by-step solutions with detailed explanations for GK, Math, Reasoning & more.</p>
-            </div>
-          </div>
-
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
-              <ChartIcon />
-            </div>
-            <div>
-              <h3 className="font-semibold text-[#121212] mb-2">Exam Pattern Analysis</h3>
-              <p className="text-gray-600 text-sm">AI analyzes previous year papers and identifies high-weightage topics. Focus on what matters most for RRB NTPC, Group D, ALP, JE exams.</p>
-            </div>
-          </div>
-        </div>
+          ]}
+        </StaggerContainer>
 
         {/* Chat Interface Mockup */}
-        <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
+        <Animated delay={200}>
+          <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
           <div className="flex items-center gap-2 mb-4">
             <img 
               src="./mascot-studying-dFYkwN0H4WZWddSXWPBmI.png" 
@@ -520,6 +606,7 @@ const AIDoubtSection = () => (
             Try AI Tutor Free
           </button>
         </div>
+        </Animated>
       </div>
     </div>
   </section>
@@ -529,114 +616,118 @@ const AIDoubtSection = () => (
 const PersonalizedSection = () => (
   <section id="features" className="py-20 bg-[#F9FAFB]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
-        Personalized Study Plans<br />& Practice Tests
-      </h2>
-      <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
-        AI creates a customized learning path based on your strengths, weaknesses, and target exam date.
-      </p>
+      <Animated>
+        <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
+          Personalized Study Plans<br />& Practice Tests
+        </h2>
+        <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
+          AI creates a customized learning path based on your strengths, weaknesses, and target exam date.
+        </p>
+      </Animated>
 
-      <div className="grid md:grid-cols-3 gap-8">
-        {/* Custom Study Plans Card */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
-            <BookIcon />
-          </div>
-          <h3 className="font-semibold text-[#121212] mb-2">Custom Study Plans</h3>
-          <p className="text-gray-600 text-sm mb-4">Personalized daily schedules based on your available time and target exam. Cover all subjects systematically.</p>
+      <StaggerContainer className="grid md:grid-cols-3 gap-8" staggerDelay={150}>
+        {[
+          /* Custom Study Plans Card */
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow h-full">
+            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
+              <BookIcon />
+            </div>
+            <h3 className="font-semibold text-[#121212] mb-2">Custom Study Plans</h3>
+            <p className="text-gray-600 text-sm mb-4">Personalized daily schedules based on your available time and target exam. Cover all subjects systematically.</p>
 
-          {/* Study Progress UI */}
-          <div className="bg-gray-50 rounded-xl p-4">
-            <div className="space-y-3">
-              <div>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-gray-600">General Knowledge</span>
-                  <span className="text-[#E54B7A]">75%</span>
+            {/* Study Progress UI */}
+            <div className="bg-gray-50 rounded-xl p-4">
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-gray-600">General Knowledge</span>
+                    <span className="text-[#E54B7A]">75%</span>
+                  </div>
+                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div className="h-full w-[75%] bg-[#E54B7A] rounded-full"></div>
+                  </div>
                 </div>
-                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                  <div className="h-full w-[75%] bg-[#E54B7A] rounded-full"></div>
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-gray-600">Mathematics</span>
+                    <span className="text-[#F58FB0]">60%</span>
+                  </div>
+                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div className="h-full w-[60%] bg-[#F58FB0] rounded-full"></div>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-gray-600">Reasoning</span>
+                    <span className="text-[#FBDCE6]">45%</span>
+                  </div>
+                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div className="h-full w-[45%] bg-[#E8729A] rounded-full"></div>
+                  </div>
                 </div>
               </div>
-              <div>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-gray-600">Mathematics</span>
-                  <span className="text-[#F58FB0]">60%</span>
+            </div>
+          </div>,
+
+          /* Mock Tests Card */
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow h-full">
+            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
+              <TargetIcon />
+            </div>
+            <h3 className="font-semibold text-[#121212] mb-2">Unlimited Mock Tests</h3>
+            <p className="text-gray-600 text-sm mb-4">Practice with exam-pattern tests for RRB NTPC, Group D, ALP, JE. Get detailed performance analysis.</p>
+
+            {/* Mock Test Preview */}
+            <div className="bg-gray-50 rounded-xl p-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-gray-100">
+                  <span className="text-xs font-medium text-gray-700">RRB NTPC Mock #45</span>
+                  <span className="text-xs text-green-600">92/100</span>
                 </div>
-                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                  <div className="h-full w-[60%] bg-[#F58FB0] rounded-full"></div>
+                <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-gray-100">
+                  <span className="text-xs font-medium text-gray-700">Group D Practice Set</span>
+                  <span className="text-xs text-[#E54B7A]">85/100</span>
+                </div>
+                <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-[#E54B7A]">
+                  <span className="text-xs font-medium text-[#E54B7A]">+ 500 More Tests</span>
+                  <span className="text-xs text-[#E54B7A]">→</span>
                 </div>
               </div>
-              <div>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-gray-600">Reasoning</span>
-                  <span className="text-[#FBDCE6]">45%</span>
+            </div>
+          </div>,
+
+          /* Previous Year Questions Card */
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow h-full">
+            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4 overflow-hidden">
+              <img 
+                src="./mascot-studying-dFYkwN0H4WZWddSXWPBmI.png" 
+                alt="RailPrep mascot" 
+                className="w-10 h-10 object-cover"
+              />
+            </div>
+            <h3 className="font-semibold text-[#121212] mb-2">Previous Year Questions</h3>
+            <p className="text-gray-600 text-sm mb-4">10+ years of curated PYQs with detailed solutions. Understand exam patterns and repeated topics.</p>
+
+            {/* PYQ Stats */}
+            <div className="bg-gray-50 rounded-xl p-4">
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="bg-white rounded-lg p-2">
+                  <div className="text-lg font-bold text-[#E54B7A]">15K+</div>
+                  <div className="text-xs text-gray-500">Questions</div>
                 </div>
-                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                  <div className="h-full w-[45%] bg-[#E8729A] rounded-full"></div>
+                <div className="bg-white rounded-lg p-2">
+                  <div className="text-lg font-bold text-[#E54B7A]">10+</div>
+                  <div className="text-xs text-gray-500">Years</div>
+                </div>
+                <div className="bg-white rounded-lg p-2">
+                  <div className="text-lg font-bold text-[#E54B7A]">All</div>
+                  <div className="text-xs text-gray-500">Exams</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Mock Tests Card */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
-            <TargetIcon />
-          </div>
-          <h3 className="font-semibold text-[#121212] mb-2">Unlimited Mock Tests</h3>
-          <p className="text-gray-600 text-sm mb-4">Practice with exam-pattern tests for RRB NTPC, Group D, ALP, JE. Get detailed performance analysis.</p>
-
-          {/* Mock Test Preview */}
-          <div className="bg-gray-50 rounded-xl p-4">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-gray-100">
-                <span className="text-xs font-medium text-gray-700">RRB NTPC Mock #45</span>
-                <span className="text-xs text-green-600">92/100</span>
-              </div>
-              <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-gray-100">
-                <span className="text-xs font-medium text-gray-700">Group D Practice Set</span>
-                <span className="text-xs text-[#E54B7A]">85/100</span>
-              </div>
-              <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-[#E54B7A]">
-                <span className="text-xs font-medium text-[#E54B7A]">+ 500 More Tests</span>
-                <span className="text-xs text-[#E54B7A]">→</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Previous Year Questions Card */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4 overflow-hidden">
-            <img 
-              src="./mascot-studying-dFYkwN0H4WZWddSXWPBmI.png" 
-              alt="RailPrep mascot" 
-              className="w-10 h-10 object-cover"
-            />
-          </div>
-          <h3 className="font-semibold text-[#121212] mb-2">Previous Year Questions</h3>
-          <p className="text-gray-600 text-sm mb-4">10+ years of curated PYQs with detailed solutions. Understand exam patterns and repeated topics.</p>
-
-          {/* PYQ Stats */}
-          <div className="bg-gray-50 rounded-xl p-4">
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-white rounded-lg p-2">
-                <div className="text-lg font-bold text-[#E54B7A]">15K+</div>
-                <div className="text-xs text-gray-500">Questions</div>
-              </div>
-              <div className="bg-white rounded-lg p-2">
-                <div className="text-lg font-bold text-[#E54B7A]">10+</div>
-                <div className="text-xs text-gray-500">Years</div>
-              </div>
-              <div className="bg-white rounded-lg p-2">
-                <div className="text-lg font-bold text-[#E54B7A]">All</div>
-                <div className="text-xs text-gray-500">Exams</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        ]}
+      </StaggerContainer>
     </div>
   </section>
 );
@@ -647,76 +738,80 @@ const AnalyticsSection = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* Performance Visualization */}
-        <div className="relative">
-          <div className="bg-gradient-to-br from-[#FDE8EF] to-white rounded-3xl p-8 relative overflow-hidden">
-            {/* India Map with Performance */}
-            <div className="relative">
-              {/* All India Rank Card */}
-              <div className="bg-white rounded-xl p-4 shadow-md mb-4">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-medium text-gray-700">Your All India Rank</span>
-                  <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">↑ 234 positions</span>
+        <Animated>
+          <div className="relative">
+            <div className="bg-gradient-to-br from-[#FDE8EF] to-white rounded-3xl p-8 relative overflow-hidden">
+              {/* India Map with Performance */}
+              <div className="relative">
+                {/* All India Rank Card */}
+                <div className="bg-white rounded-xl p-4 shadow-md mb-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-sm font-medium text-gray-700">Your All India Rank</span>
+                    <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">↑ 234 positions</span>
+                  </div>
+                  <div className="text-3xl font-bold text-[#E54B7A]">AIR 1,247</div>
+                  <div className="text-xs text-gray-500">out of 50,000 students</div>
                 </div>
-                <div className="text-3xl font-bold text-[#E54B7A]">AIR 1,247</div>
-                <div className="text-xs text-gray-500">out of 50,000 students</div>
-              </div>
 
-              {/* Topic-wise Performance */}
-              <div className="bg-white rounded-xl p-4 shadow-md">
-                <span className="text-sm font-medium text-gray-700 mb-3 block">Topic-wise Analysis</span>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                    <span className="text-xs text-gray-600 flex-1">General Awareness</span>
-                    <span className="text-xs font-semibold text-green-600">Strong</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                    <span className="text-xs text-gray-600 flex-1">Arithmetic</span>
-                    <span className="text-xs font-semibold text-yellow-600">Average</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                    <span className="text-xs text-gray-600 flex-1">Reasoning</span>
-                    <span className="text-xs font-semibold text-red-600">Needs Work</span>
+                {/* Topic-wise Performance */}
+                <div className="bg-white rounded-xl p-4 shadow-md">
+                  <span className="text-sm font-medium text-gray-700 mb-3 block">Topic-wise Analysis</span>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                      <span className="text-xs text-gray-600 flex-1">General Awareness</span>
+                      <span className="text-xs font-semibold text-green-600">Strong</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                      <span className="text-xs text-gray-600 flex-1">Arithmetic</span>
+                      <span className="text-xs font-semibold text-yellow-600">Average</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                      <span className="text-xs text-gray-600 flex-1">Reasoning</span>
+                      <span className="text-xs font-semibold text-red-600">Needs Work</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </Animated>
 
         {/* Content */}
-        <div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-            Track Your Progress<br />with AI Analytics
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Get detailed insights into your preparation with AI-powered analytics. Compare your performance with toppers, identify weak areas, and get personalized improvement suggestions.
-          </p>
-          <ul className="space-y-3 mb-6">
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>All India Rank comparison</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Topic-wise strength analysis</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Time management insights</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Accuracy & speed metrics</span>
-            </li>
-          </ul>
-          <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
-            View Sample Report
-            <ArrowRightIcon />
-          </a>
-        </div>
+        <Animated delay={150}>
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
+              Track Your Progress<br />with AI Analytics
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Get detailed insights into your preparation with AI-powered analytics. Compare your performance with toppers, identify weak areas, and get personalized improvement suggestions.
+            </p>
+            <ul className="space-y-3 mb-6">
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>All India Rank comparison</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Topic-wise strength analysis</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Time management insights</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Accuracy & speed metrics</span>
+              </li>
+            </ul>
+            <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
+              View Sample Report
+              <ArrowRightIcon />
+            </a>
+          </div>
+        </Animated>
       </div>
     </div>
   </section>
@@ -728,81 +823,85 @@ const AudioLearningSection = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* Content */}
-        <div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-            Learn On-The-Go<br />with Audio Lessons
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Turn your commute into study time! Listen to audio lessons, ask doubts via voice, and revise while traveling. Perfect for aspirants with busy schedules.
-          </p>
-          <ul className="space-y-3 mb-6">
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>500+ audio lessons in Hindi & English</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Voice-based doubt asking</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Download for offline listening</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Current affairs daily audio updates</span>
-            </li>
-          </ul>
-          <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
-            Browse Audio Library
-            <ArrowRightIcon />
-          </a>
-        </div>
+        <Animated>
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
+              Learn On-The-Go<br />with Audio Lessons
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Turn your commute into study time! Listen to audio lessons, ask doubts via voice, and revise while traveling. Perfect for aspirants with busy schedules.
+            </p>
+            <ul className="space-y-3 mb-6">
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>500+ audio lessons in Hindi & English</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Voice-based doubt asking</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Download for offline listening</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Current affairs daily audio updates</span>
+              </li>
+            </ul>
+            <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
+              Browse Audio Library
+              <ArrowRightIcon />
+            </a>
+          </div>
+        </Animated>
 
         {/* Audio Player Card */}
-        <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 w-full md:max-w-md mx-auto lg:ml-auto">
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-medium text-gray-700">Railway GK Audio</span>
-            <span className="text-xs text-gray-400">Chapter 5 of 20</span>
-          </div>
-
-          <div className="bg-[#FDE8EF] rounded-2xl p-4 mb-4">
-            <p className="text-sm font-medium text-[#121212] mb-2">भारतीय रेलवे का इतिहास</p>
-            <p className="text-xs text-gray-500">History of Indian Railways • 15 min</p>
-          </div>
-
-          {/* Waveform */}
-          <div className="bg-gray-50 rounded-xl p-4 mb-4">
-            <div className="flex items-center justify-center gap-1 h-12">
-              {Array.from({ length: 40 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="w-1 bg-[#E54B7A] rounded-full"
-                  style={{
-                    height: `${20 + Math.sin(i * 0.5) * 30 + Math.random() * 20}%`,
-                    opacity: i < 15 ? 1 : 0.3
-                  }}
-                />
-              ))}
+        <Animated delay={150}>
+          <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 w-full md:max-w-md mx-auto lg:ml-auto">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-sm font-medium text-gray-700">Railway GK Audio</span>
+              <span className="text-xs text-gray-400">Chapter 5 of 20</span>
             </div>
-          </div>
 
-          {/* Play Button */}
-          <div className="flex items-center gap-4">
-            <button className="w-12 h-12 rounded-full bg-[#E54B7A] flex items-center justify-center text-white hover:bg-[#D63D6A] transition-colors">
-              <PlayIcon />
-            </button>
-            <div className="flex-1">
-              <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
-                <div className="h-full w-[35%] bg-[#E54B7A] rounded-full"></div>
-              </div>
-              <div className="flex justify-between mt-1 text-xs text-gray-400">
-                <span>5:12</span>
-                <span>15:00</span>
+            <div className="bg-[#FDE8EF] rounded-2xl p-4 mb-4">
+              <p className="text-sm font-medium text-[#121212] mb-2">भारतीय रेलवे का इतिहास</p>
+              <p className="text-xs text-gray-500">History of Indian Railways • 15 min</p>
+            </div>
+
+            {/* Waveform */}
+            <div className="bg-gray-50 rounded-xl p-4 mb-4">
+              <div className="flex items-center justify-center gap-1 h-12">
+                {Array.from({ length: 40 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="w-1 bg-[#E54B7A] rounded-full"
+                    style={{
+                      height: `${20 + Math.sin(i * 0.5) * 30 + Math.random() * 20}%`,
+                      opacity: i < 15 ? 1 : 0.3
+                    }}
+                  />
+                ))}
               </div>
             </div>
+
+            {/* Play Button */}
+            <div className="flex items-center gap-4">
+              <button className="w-12 h-12 rounded-full bg-[#E54B7A] flex items-center justify-center text-white hover:bg-[#D63D6A] transition-colors">
+                <PlayIcon />
+              </button>
+              <div className="flex-1">
+                <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="h-full w-[35%] bg-[#E54B7A] rounded-full"></div>
+                </div>
+                <div className="flex justify-between mt-1 text-xs text-gray-400">
+                  <span>5:12</span>
+                  <span>15:00</span>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </Animated>
       </div>
     </div>
   </section>
@@ -814,7 +913,7 @@ const SmartLearningSection = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* Smart Quiz Card */}
-        <div className="order-2 lg:order-1">
+        <Animated className="order-2 lg:order-1">
           <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 max-w-md mx-auto lg:mr-auto">
             <div className="mb-4">
               <span className="text-sm font-medium text-gray-700">Adaptive Quiz</span>
@@ -854,35 +953,37 @@ const SmartLearningSection = () => (
               <span><span className="font-medium">Great progress!</span> You've mastered basic questions. Moving to advanced level for better preparation.</span>
             </div>
           </div>
-        </div>
+        </Animated>
 
         {/* Content */}
-        <div className="order-1 lg:order-2">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-            Smart Learning &<br />Adaptive Tests
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Our AI continuously analyzes your performance and adapts question difficulty in real-time. If you're scoring well, it challenges you more. Struggling? It provides more practice on weak topics.
-          </p>
-          <ul className="space-y-3 mb-6">
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Auto-adjusts difficulty based on accuracy</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Identifies and focuses on weak topics</span>
-            </li>
-            <li className="flex items-center gap-2 text-gray-600">
-              <CheckIcon />
-              <span>Personalized revision recommendations</span>
-            </li>
-          </ul>
-          <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
-            Take Adaptive Test
-            <ArrowRightIcon />
-          </a>
-        </div>
+        <Animated delay={150} className="order-1 lg:order-2">
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
+              Smart Learning &<br />Adaptive Tests
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Our AI continuously analyzes your performance and adapts question difficulty in real-time. If you're scoring well, it challenges you more. Struggling? It provides more practice on weak topics.
+            </p>
+            <ul className="space-y-3 mb-6">
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Auto-adjusts difficulty based on accuracy</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Identifies and focuses on weak topics</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-600">
+                <CheckIcon />
+                <span>Personalized revision recommendations</span>
+              </li>
+            </ul>
+            <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
+              Take Adaptive Test
+              <ArrowRightIcon />
+            </a>
+          </div>
+        </Animated>
       </div>
     </div>
   </section>
@@ -914,16 +1015,18 @@ const TestimonialsSection = () => {
   return (
     <section className="py-20 bg-[#F9FAFB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
-          Success Stories from<br />RailPrep Students
-        </h2>
-        <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
-          Join thousands of successful candidates who cracked railway exams with RailPrep's AI-powered preparation.
-        </p>
+        <Animated>
+          <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
+            Success Stories from<br />RailPrep Students
+          </h2>
+          <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
+            Join thousands of successful candidates who cracked railway exams with RailPrep's AI-powered preparation.
+          </p>
+        </Animated>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <StaggerContainer className="grid md:grid-cols-3 gap-8" staggerDelay={150}>
           {testimonials.map((testimonial, index) => (
-            <div key={index} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
+            <div key={index} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow h-full">
               <div className="flex items-center gap-3 mb-4">
                 <img 
                   src={testimonial.avatarImage} 
@@ -943,7 +1046,7 @@ const TestimonialsSection = () => {
               <p className="text-gray-600 text-sm">{testimonial.text}</p>
             </div>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
