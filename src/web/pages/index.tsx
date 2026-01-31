@@ -196,8 +196,16 @@ const Header = () => {
 
 // Hero Section
 const HeroSection = () => (
-  <section className="pt-24 pb-16 cloud-gradient overflow-hidden">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section className="pt-24 pb-16 relative overflow-hidden">
+    {/* Train background image */}
+    <div 
+      className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: "url('./train-hero-background-yAYstdyxicVFVw8N5Uhhe.png')" }}
+    />
+    {/* Pink overlay to maintain branding */}
+    <div className="absolute inset-0 bg-gradient-to-b from-[#E54B7A]/60 via-[#F58FB0]/50 to-white/95" />
+    
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="text-center mb-8">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-4 py-2 rounded-full text-sm font-medium text-[#E54B7A] mb-6 shadow-sm animate-fade-in-up">
