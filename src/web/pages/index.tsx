@@ -38,32 +38,15 @@ const MinusIcon = () => (
   </svg>
 );
 
-// RailPrep Mascot Logo - cute pink character
-const RailPrepLogo = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-    {/* Main body - rounded pink blob */}
-    <ellipse cx="20" cy="22" rx="14" ry="13" fill="#E54B7A" />
-    {/* Lighter belly */}
-    <ellipse cx="20" cy="24" rx="9" ry="8" fill="#F58FB0" />
-    {/* Left eye */}
-    <ellipse cx="15" cy="20" rx="3" ry="3.5" fill="white" />
-    <circle cx="15.5" cy="20.5" r="1.5" fill="#121212" />
-    <circle cx="16" cy="19.5" r="0.5" fill="white" />
-    {/* Right eye */}
-    <ellipse cx="25" cy="20" rx="3" ry="3.5" fill="white" />
-    <circle cx="25.5" cy="20.5" r="1.5" fill="#121212" />
-    <circle cx="26" cy="19.5" r="0.5" fill="white" />
-    {/* Little tuft/hair on top */}
-    <path d="M20 9 C18 6, 22 6, 20 9" fill="#E54B7A" />
-    <ellipse cx="20" cy="7" rx="3" ry="2.5" fill="#E54B7A" />
-    <ellipse cx="18" cy="5" rx="2" ry="2" fill="#E54B7A" />
-    <ellipse cx="22" cy="5" rx="2" ry="2" fill="#E54B7A" />
-    {/* Cute blush marks */}
-    <ellipse cx="11" cy="24" rx="2" ry="1" fill="#F58FB0" opacity="0.6" />
-    <ellipse cx="29" cy="24" rx="2" ry="1" fill="#F58FB0" opacity="0.6" />
-    {/* Small smile */}
-    <path d="M17 26 Q20 28, 23 26" stroke="#121212" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-  </svg>
+// RailPrep Mascot Logo - cute pink character with tuft hair
+const RailPrepLogo = ({ size = 36 }: { size?: number }) => (
+  <img 
+    src="./f4c67dad4f42.png" 
+    alt="RailPrep mascot" 
+    width={size} 
+    height={size}
+    className="object-contain"
+  />
 );
 
 const BotPersonalityIcon = () => (
