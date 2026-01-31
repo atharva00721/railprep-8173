@@ -215,6 +215,139 @@ const Header = () => {
   );
 };
 
+// Interactive Quiz Component for Hero
+const InteractiveQuiz = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [showResult, setShowResult] = useState(false);
+
+  const questions = [
+    {
+      question: "भारतीय रेलवे की स्थापना किस वर्ष हुई थी?",
+      options: ["1847", "1853", "1857", "1860"],
+      correctAnswer: 1,
+      questionNum: 15,
+    },
+    {
+      question: "भारत की पहली रेल कहाँ से कहाँ तक चली?",
+      options: ["दिल्ली से आगरा", "मुंबई से ठाणे", "कोलकाता से हावड़ा", "चेन्नई से बैंगलोर"],
+      correctAnswer: 1,
+      questionNum: 16,
+    },
+    {
+      question: "भारतीय रेलवे का मुख्यालय कहाँ है?",
+      options: ["मुंबई", "कोलकाता", "नई दिल्ली", "चेन्नई"],
+      correctAnswer: 2,
+      questionNum: 17,
+    },
+  ];
+
+  const current = questions[currentQuestion];
+  const isCorrect = selectedAnswer === current.correctAnswer;
+
+  const handleAnswer = (index: number) => {
+    if (showResult) return;
+    setSelectedAnswer(index);
+    setShowResult(true);
+  };
+
+  const handleNext = () => {
+    setSelectedAnswer(null);
+    setShowResult(false);
+    setCurrentQuestion((prev) => (prev + 1) % questions.length);
+  };
+
+  return (
+    <div className="bg-white p-4 min-h-[400px]">
+      {/* Status Bar */}
+      <div className="flex justify-between items-center mb-4 text-xs text-gray-500">
+        <span>9:41</span>
+        <div className="flex gap-1">
+          <span>📶</span>
+          <span>🔋</span>
+        </div>
+      </div>
+
+      {/* Quiz Header */}
+      <div className="bg-[#FDE8EF] rounded-xl p-3 mb-4">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-semibold text-[#E54B7A]">RRB NTPC Mock Test</span>
+          <span className="text-xs text-gray-500">Q {current.questionNum}/100</span>
+        </div>
+        <div className="h-2 bg-white rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-[#E54B7A] rounded-full transition-all duration-500"
+            style={{ width: `${current.questionNum}%` }}
+          ></div>
+        </div>
+      </div>
+
+      {/* Quiz Question */}
+      <div className="mb-4">
+        <p className="text-sm font-medium text-[#121212] mb-3">
+          {current.question}
+        </p>
+        <div className="space-y-2">
+          {current.options.map((option, index) => {
+            let bgClass = "bg-gray-50 border-2 border-transparent hover:border-[#E54B7A] cursor-pointer";
+            let textClass = "text-gray-700";
+            
+            if (showResult) {
+              if (index === current.correctAnswer) {
+                bgClass = "bg-green-500 border-2 border-green-500";
+                textClass = "text-white";
+              } else if (index === selectedAnswer && !isCorrect) {
+                bgClass = "bg-red-500 border-2 border-red-500";
+                textClass = "text-white";
+              } else {
+                bgClass = "bg-gray-50 border-2 border-transparent opacity-50";
+              }
+            } else if (selectedAnswer === index) {
+              bgClass = "bg-[#E54B7A] border-2 border-[#E54B7A]";
+              textClass = "text-white";
+            }
+
+            return (
+              <div
+                key={index}
+                onClick={() => handleAnswer(index)}
+                className={`${bgClass} rounded-lg p-3 text-sm ${textClass} transition-all duration-200 ${!showResult ? 'active:scale-[0.98]' : ''}`}
+              >
+                {String.fromCharCode(65 + index)}) {option} {showResult && index === current.correctAnswer && "✓"}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Result Feedback */}
+      {showResult && (
+        <div className={`${isCorrect ? 'bg-green-50' : 'bg-red-50'} rounded-lg p-2 flex items-center justify-between mb-3 animate-fade-in`}>
+          <div className="flex items-center gap-2">
+            <span className={`${isCorrect ? 'text-green-600' : 'text-red-600'} text-xs font-medium`}>
+              {isCorrect ? '✓ Correct!' : '✗ Incorrect'}
+            </span>
+            <span className="text-xs text-gray-500">{isCorrect ? '+4 marks' : '-1 mark'}</span>
+          </div>
+        </div>
+      )}
+
+      {/* Next Button */}
+      {showResult && (
+        <button
+          onClick={handleNext}
+          className="w-full bg-[#E54B7A] text-white rounded-lg py-2.5 text-sm font-semibold hover:bg-[#D63D6A] transition-colors flex items-center justify-center gap-2 animate-fade-in"
+        >
+          Next Question
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+};
+
 // Hero Section
 const HeroSection = () => (
   <section className="pt-24 pb-16 relative overflow-hidden">
@@ -266,60 +399,13 @@ const HeroSection = () => (
         </button>
       </div>
 
-      {/* Phone Mockup */}
+      {/* Phone Mockup with Interactive Quiz */}
       <div className="relative max-w-sm mx-auto mt-12 animate-fade-in-up stagger-4" style={{ opacity: 0 }}>
         <div className="relative bg-gray-900 rounded-[3rem] p-3 shadow-2xl">
           <div className="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full" />
           <div className="bg-gray-100 rounded-[2.5rem] overflow-hidden">
-            {/* Phone Screen Content */}
-            <div className="bg-white p-4 min-h-[400px]">
-              {/* Status Bar */}
-              <div className="flex justify-between items-center mb-4 text-xs text-gray-500">
-                <span>9:41</span>
-                <div className="flex gap-1">
-                  <span>📶</span>
-                  <span>🔋</span>
-                </div>
-              </div>
-
-              {/* Quiz Header */}
-              <div className="bg-[#FDE8EF] rounded-xl p-3 mb-4">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold text-[#E54B7A]">RRB NTPC Mock Test</span>
-                  <span className="text-xs text-gray-500">Q 15/100</span>
-                </div>
-                <div className="h-2 bg-white rounded-full overflow-hidden">
-                  <div className="h-full w-[15%] bg-[#E54B7A] rounded-full"></div>
-                </div>
-              </div>
-
-              {/* Quiz Question */}
-              <div className="mb-4">
-                <p className="text-sm font-medium text-[#121212] mb-3">
-                  भारतीय रेलवे की स्थापना किस वर्ष हुई थी?
-                </p>
-                <div className="space-y-2">
-                  <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700 border-2 border-transparent hover:border-[#E54B7A] cursor-pointer transition-colors">
-                    A) 1847
-                  </div>
-                  <div className="bg-[#E54B7A] rounded-lg p-3 text-sm text-white">
-                    B) 1853 ✓
-                  </div>
-                  <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
-                    C) 1857
-                  </div>
-                  <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
-                    D) 1860
-                  </div>
-                </div>
-              </div>
-
-              {/* Performance Mini Card */}
-              <div className="bg-green-50 rounded-lg p-2 flex items-center gap-2">
-                <span className="text-green-600 text-xs">✓ Correct!</span>
-                <span className="text-xs text-gray-500">+4 marks</span>
-              </div>
-            </div>
+            {/* Interactive Quiz Component */}
+            <InteractiveQuiz />
           </div>
         </div>
         {/* Phone shadow/reflection */}
@@ -401,9 +487,11 @@ const AIDoubtSection = () => (
         {/* Chat Interface Mockup */}
         <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-full bg-[#E54B7A] flex items-center justify-center">
-              <span className="text-white text-xs">🤖</span>
-            </div>
+            <img 
+              src="./mascot-studying-dFYkwN0H4WZWddSXWPBmI.png" 
+              alt="RailPrep AI" 
+              className="w-8 h-8 rounded-full object-cover"
+            />
             <span className="text-sm font-medium text-gray-500">RailPrep AI Tutor</span>
           </div>
 
@@ -520,8 +608,12 @@ const PersonalizedSection = () => (
 
         {/* Previous Year Questions Card */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
-            <TrainIcon />
+          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4 overflow-hidden">
+            <img 
+              src="./mascot-studying-dFYkwN0H4WZWddSXWPBmI.png" 
+              alt="RailPrep mascot" 
+              className="w-10 h-10 object-cover"
+            />
           </div>
           <h3 className="font-semibold text-[#121212] mb-2">Previous Year Questions</h3>
           <p className="text-gray-600 text-sm mb-4">10+ years of curated PYQs with detailed solutions. Understand exam patterns and repeated topics.</p>
@@ -590,14 +682,6 @@ const AnalyticsSection = () => (
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Performance Badge */}
-            <div className="absolute top-4 right-4 bg-white rounded-lg px-3 py-2 shadow-md flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-[#E54B7A] flex items-center justify-center">
-                <span className="text-white text-xs">📊</span>
-              </div>
-              <span className="text-xs font-medium text-gray-700">Live Analytics</span>
             </div>
           </div>
         </div>
@@ -676,7 +760,7 @@ const AudioLearningSection = () => (
         </div>
 
         {/* Audio Player Card */}
-        <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 max-w-md mx-auto lg:ml-auto">
+        <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 w-full md:max-w-md mx-auto lg:ml-auto">
           <div className="flex items-center justify-between mb-4">
             <span className="text-sm font-medium text-gray-700">Railway GK Audio</span>
             <span className="text-xs text-gray-400">Chapter 5 of 20</span>
@@ -738,9 +822,11 @@ const SmartLearningSection = () => (
 
             <div className="bg-[#FDE8EF] rounded-2xl p-4 mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#E54B7A] flex items-center justify-center">
-                  <span className="text-white text-sm">🧠</span>
-                </div>
+                <img 
+                  src="./mascot-studying-dFYkwN0H4WZWddSXWPBmI.png" 
+                  alt="RailPrep AI" 
+                  className="w-10 h-10 rounded-full object-cover"
+                />
                 <div>
                   <p className="text-sm font-medium text-[#121212]">RailPrep AI</p>
                   <p className="text-xs text-gray-500">Adapting to your level...</p>
@@ -759,8 +845,13 @@ const SmartLearningSection = () => (
               </div>
             </div>
 
-            <div className="bg-green-50 rounded-xl p-3 text-xs text-green-700">
-              <span className="font-medium">🎯 Great progress!</span> You've mastered basic questions. Moving to advanced level for better preparation.
+            <div className="bg-green-50 rounded-xl p-3 text-xs text-green-700 flex items-start gap-2">
+              <img 
+                src="./mascot-studying-dFYkwN0H4WZWddSXWPBmI.png" 
+                alt="RailPrep mascot" 
+                className="w-5 h-5 object-cover rounded-full flex-shrink-0"
+              />
+              <span><span className="font-medium">Great progress!</span> You've mastered basic questions. Moving to advanced level for better preparation.</span>
             </div>
           </div>
         </div>
@@ -803,19 +894,19 @@ const TestimonialsSection = () => {
     {
       name: "Rahul Sharma",
       title: "RRB NTPC Selected - AIR 156",
-      avatar: "👨‍🎓",
+      avatarImage: "./rahul-sharma-student-SKXkAGdxzGW0YxMGJYsCO.png",
       text: "RailPrep's AI tutor helped me clear doubts at 2 AM before my exam! The mock tests were exactly like the real exam. Got selected in my first attempt. Highly recommend!",
     },
     {
       name: "Priya Patel",
       title: "RRB Group D Selected",
-      avatar: "👩‍🎓",
+      avatarImage: "./priya-patel-student-IyCJ3FdeQ7dHiuvCjd3SA.png",
       text: "As a working professional, I could only study at night. RailPrep's audio lessons and offline mode helped me prepare during commute. Cracked Group D in 6 months!",
     },
     {
       name: "Amit Kumar",
       title: "RRB ALP Selected - AIR 89",
-      avatar: "👨‍💼",
+      avatarImage: "./amit-kumar-student-UdOxnSuq1e6JLZqitt6OW.png",
       text: "The previous year questions analysis showed me exactly which topics to focus on. The AI predicted 70% of my actual exam questions! Worth every rupee spent.",
     },
   ];
@@ -834,9 +925,11 @@ const TestimonialsSection = () => {
           {testimonials.map((testimonial, index) => (
             <div key={index} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-[#FDE8EF] flex items-center justify-center text-2xl">
-                  {testimonial.avatar}
-                </div>
+                <img 
+                  src={testimonial.avatarImage} 
+                  alt={testimonial.name}
+                  className="w-12 h-12 rounded-full object-cover"
+                />
                 <div>
                   <p className="font-semibold text-[#121212]">{testimonial.name}</p>
                   <p className="text-sm text-[#E54B7A] font-medium">{testimonial.title}</p>
@@ -921,12 +1014,12 @@ const PricingSection = () => {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`rounded-2xl p-8 ${plan.highlighted
-                  ? 'bg-[#E54B7A] text-white shadow-xl scale-105'
+              className={`rounded-2xl p-6 sm:p-8 flex flex-col h-full ${plan.highlighted
+                  ? 'bg-[#E54B7A] text-white shadow-xl lg:scale-105 order-first sm:order-none'
                   : 'bg-white border border-gray-200 shadow-sm'
                 }`}
             >
@@ -934,7 +1027,7 @@ const PricingSection = () => {
                 {plan.name}
               </h3>
               <div className="flex items-baseline gap-1 mb-4">
-                <span className={`text-4xl font-bold ${plan.highlighted ? 'text-white' : 'text-[#121212]'}`}>
+                <span className={`text-3xl sm:text-4xl font-bold ${plan.highlighted ? 'text-white' : 'text-[#121212]'}`}>
                   ₹{plan.price}
                 </span>
                 <span className={plan.highlighted ? 'text-white/70' : 'text-gray-500'}>/month</span>
@@ -943,10 +1036,10 @@ const PricingSection = () => {
                 {plan.description}
               </p>
 
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-3 mb-8 flex-grow">
                 {plan.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-2">
-                    <div className={`w-5 h-5 rounded-full flex items-center justify-center ${plan.highlighted ? 'bg-white/20' : 'bg-[#FDE8EF]'
+                    <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${plan.highlighted ? 'bg-white/20' : 'bg-[#FDE8EF]'
                       }`}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={plan.highlighted ? 'white' : '#22C55E'} strokeWidth="3">
                         <polyline points="20 6 9 17 4 12" />
@@ -958,7 +1051,7 @@ const PricingSection = () => {
               </ul>
 
               <button
-                className={`w-full py-3 rounded-full font-semibold transition-colors ${plan.highlighted
+                className={`w-full py-3 rounded-full font-semibold transition-colors mt-auto ${plan.highlighted
                     ? 'bg-white text-[#E54B7A] hover:bg-gray-100'
                     : 'bg-[#FDE8EF] text-[#E54B7A] hover:bg-[#FBDCE6]'
                   }`}
@@ -1001,15 +1094,15 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#F9FAFB]">
+    <section className="py-16 sm:py-20 bg-[#F9FAFB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Left Content */}
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-              Frequently Asked<br />Questions
+          <div className="text-center lg:text-left">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#121212] mb-4 sm:mb-6">
+              Frequently Asked<br className="hidden sm:block" />Questions
             </h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 mb-4 sm:mb-6 max-w-md mx-auto lg:mx-0">
               Have questions about RailPrep? Find answers to common queries about our railway exam preparation platform. Still have questions? We're here to help!
             </p>
             <a href="#contact" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
@@ -1019,21 +1112,21 @@ const FAQSection = () => {
           </div>
 
           {/* FAQ Accordion */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="bg-white rounded-xl border border-gray-100 overflow-hidden"
+                className="bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                  className="w-full flex items-center justify-between p-5 text-left"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left gap-4"
                 >
-                  <span className="font-medium text-[#121212]">{faq.question}</span>
-                  {openIndex === index ? <MinusIcon /> : <PlusIcon />}
+                  <span className="font-medium text-[#121212] text-sm sm:text-base">{faq.question}</span>
+                  <span className="flex-shrink-0">{openIndex === index ? <MinusIcon /> : <PlusIcon />}</span>
                 </button>
                 {openIndex === index && (
-                  <div className="px-5 pb-5">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5">
                     <p className="text-gray-600 text-sm">{faq.answer}</p>
                   </div>
                 )}
@@ -1048,70 +1141,114 @@ const FAQSection = () => {
 
 // CTA Section
 const CTASection = () => (
-  <section className="py-20 bg-gradient-to-r from-[#E54B7A] to-[#F58FB0] relative overflow-hidden">
-    {/* Background Pattern */}
-    <div className="absolute inset-0 opacity-10">
-      <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
+  <section className="py-16 sm:py-24 bg-gradient-to-br from-[#E54B7A] via-[#E85F8A] to-[#F58FB0] relative overflow-hidden">
+    {/* Enhanced Background Pattern */}
+    <div className="absolute inset-0">
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
+      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#F58FB0]/20 rounded-full blur-3xl"></div>
     </div>
+    
+    {/* Subtle grid pattern overlay */}
+    <div 
+      className="absolute inset-0 opacity-[0.03]"
+      style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+      }}
+    />
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         {/* Content */}
         <div className="text-center lg:text-left">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+          <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium text-white mb-6 border border-white/20">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+            </span>
+            Limited Time: 50% Off on Pro Plan
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
             Start Your Railway<br />Journey Today!
           </h2>
-          <p className="text-white/80 mb-8 max-w-md">
+          <p className="text-white/85 mb-8 max-w-lg mx-auto lg:mx-0 text-lg leading-relaxed">
             Join 50,000+ successful aspirants who cleared railway exams with RailPrep. Your dream government job is just one click away.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <button className="inline-flex items-center justify-center gap-2 bg-white text-[#E54B7A] px-8 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors shadow-lg">
+            <button className="group inline-flex items-center justify-center gap-2 bg-white text-[#E54B7A] px-8 py-4 rounded-full text-base font-bold hover:bg-gray-50 transition-all shadow-xl shadow-black/10 hover:shadow-2xl hover:scale-105">
               Start Free Trial
               <ArrowRightIcon />
             </button>
-            <button className="inline-flex items-center justify-center gap-2 bg-transparent text-white px-8 py-4 rounded-full text-base font-semibold border-2 border-white/50 hover:bg-white/10 transition-colors">
+            <button className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-full text-base font-semibold border border-white/30 hover:bg-white/20 transition-all">
               Watch Demo
               <PlayIcon />
             </button>
           </div>
+          
+          {/* Trust indicators */}
+          <div className="mt-10 flex flex-wrap items-center gap-6 justify-center lg:justify-start text-white/70 text-sm">
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <span>No credit card required</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <span>7-day money back</span>
+            </div>
+          </div>
         </div>
 
-        {/* Phone Mockup */}
+        {/* Phone Mockup - Enhanced */}
         <div className="relative max-w-xs mx-auto lg:ml-auto">
-          <div className="bg-white rounded-[2.5rem] p-3 shadow-2xl">
+          {/* Glow effect behind phone */}
+          <div className="absolute inset-0 bg-white/20 rounded-[3rem] blur-2xl scale-95"></div>
+          
+          <div className="relative bg-white rounded-[2.5rem] p-3 shadow-2xl shadow-black/20">
             <div className="bg-gray-100 rounded-[2rem] overflow-hidden">
-              <div className="bg-white p-4 min-h-[300px]">
+              <div className="bg-white p-4 min-h-[320px]">
                 {/* Success Message */}
-                <div className="text-center py-8">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                <div className="text-center py-6">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-100 to-green-50 rounded-full flex items-center justify-center shadow-inner">
                     <span className="text-3xl">🎉</span>
                   </div>
                   <h3 className="text-lg font-bold text-[#121212] mb-2">Congratulations!</h3>
                   <p className="text-sm text-gray-600 mb-4">You scored 92/100 in<br />RRB NTPC Mock Test #45</p>
-                  <div className="bg-[#FDE8EF] rounded-xl p-3">
-                    <p className="text-xs text-[#E54B7A] font-medium">Your All India Rank: 234</p>
+                  <div className="bg-gradient-to-r from-[#FDE8EF] to-[#FCE7F3] rounded-xl p-3 border border-[#F9D5E5]">
+                    <p className="text-xs text-[#E54B7A] font-bold">Your All India Rank: 234</p>
                     <p className="text-xs text-gray-500">out of 12,453 students</p>
                   </div>
                 </div>
 
                 {/* Quick Stats */}
-                <div className="grid grid-cols-3 gap-2 mt-4">
-                  <div className="text-center bg-gray-50 rounded-lg p-2">
-                    <div className="text-sm font-bold text-[#E54B7A]">92%</div>
+                <div className="grid grid-cols-3 gap-2 mt-2">
+                  <div className="text-center bg-gradient-to-b from-gray-50 to-white rounded-xl p-2.5 border border-gray-100">
+                    <div className="text-base font-bold text-[#E54B7A]">92%</div>
                     <div className="text-xs text-gray-500">Accuracy</div>
                   </div>
-                  <div className="text-center bg-gray-50 rounded-lg p-2">
-                    <div className="text-sm font-bold text-[#E54B7A]">45m</div>
+                  <div className="text-center bg-gradient-to-b from-gray-50 to-white rounded-xl p-2.5 border border-gray-100">
+                    <div className="text-base font-bold text-[#E54B7A]">45m</div>
                     <div className="text-xs text-gray-500">Time</div>
                   </div>
-                  <div className="text-center bg-gray-50 rounded-lg p-2">
-                    <div className="text-sm font-bold text-green-600">↑15</div>
+                  <div className="text-center bg-gradient-to-b from-green-50 to-white rounded-xl p-2.5 border border-green-100">
+                    <div className="text-base font-bold text-green-600">↑15</div>
                     <div className="text-xs text-gray-500">Rank</div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+          
+          {/* Floating badge */}
+          <div className="absolute -bottom-3 -right-3 bg-white rounded-full px-4 py-2 shadow-lg flex items-center gap-2 border border-gray-100">
+            <div className="flex -space-x-2">
+              <div className="w-6 h-6 rounded-full bg-[#FDE8EF] border-2 border-white"></div>
+              <div className="w-6 h-6 rounded-full bg-[#E54B7A] border-2 border-white flex items-center justify-center text-[8px] text-white font-bold">+</div>
+            </div>
+            <span className="text-xs font-semibold text-gray-700">Join 50K+</span>
           </div>
         </div>
       </div>
