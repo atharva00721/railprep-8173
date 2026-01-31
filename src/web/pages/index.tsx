@@ -20,7 +20,7 @@ const ArrowRightIcon = () => (
 );
 
 const CheckIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="2.5">
     <polyline points="20 6 9 17 4 12" />
   </svg>
 );
@@ -38,20 +38,36 @@ const MinusIcon = () => (
   </svg>
 );
 
-const RobotIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-    <rect x="4" y="10" width="32" height="26" rx="6" fill="#7C3AED" />
-    <rect x="8" y="14" width="24" height="18" rx="4" fill="#A78BFA" />
-    <circle cx="14" cy="22" r="3" fill="white" />
-    <circle cx="26" cy="22" r="3" fill="white" />
-    <rect x="16" y="26" width="8" height="2" rx="1" fill="white" />
-    <rect x="18" y="4" width="4" height="8" rx="2" fill="#7C3AED" />
-    <circle cx="20" cy="4" r="3" fill="#A78BFA" />
+// RailPrep Mascot Logo - cute pink character
+const RailPrepLogo = () => (
+  <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+    {/* Main body - rounded pink blob */}
+    <ellipse cx="20" cy="22" rx="14" ry="13" fill="#E54B7A" />
+    {/* Lighter belly */}
+    <ellipse cx="20" cy="24" rx="9" ry="8" fill="#F58FB0" />
+    {/* Left eye */}
+    <ellipse cx="15" cy="20" rx="3" ry="3.5" fill="white" />
+    <circle cx="15.5" cy="20.5" r="1.5" fill="#121212" />
+    <circle cx="16" cy="19.5" r="0.5" fill="white" />
+    {/* Right eye */}
+    <ellipse cx="25" cy="20" rx="3" ry="3.5" fill="white" />
+    <circle cx="25.5" cy="20.5" r="1.5" fill="#121212" />
+    <circle cx="26" cy="19.5" r="0.5" fill="white" />
+    {/* Little tuft/hair on top */}
+    <path d="M20 9 C18 6, 22 6, 20 9" fill="#E54B7A" />
+    <ellipse cx="20" cy="7" rx="3" ry="2.5" fill="#E54B7A" />
+    <ellipse cx="18" cy="5" rx="2" ry="2" fill="#E54B7A" />
+    <ellipse cx="22" cy="5" rx="2" ry="2" fill="#E54B7A" />
+    {/* Cute blush marks */}
+    <ellipse cx="11" cy="24" rx="2" ry="1" fill="#F58FB0" opacity="0.6" />
+    <ellipse cx="29" cy="24" rx="2" ry="1" fill="#F58FB0" opacity="0.6" />
+    {/* Small smile */}
+    <path d="M17 26 Q20 28, 23 26" stroke="#121212" strokeWidth="1.5" fill="none" strokeLinecap="round" />
   </svg>
 );
 
 const BotPersonalityIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
     <circle cx="12" cy="8" r="4" />
     <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
     <path d="M16 3.13a4 4 0 0 1 0 7.75" />
@@ -59,7 +75,7 @@ const BotPersonalityIcon = () => (
 );
 
 const VoiceIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
     <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
     <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
     <line x1="12" y1="19" x2="12" y2="23" />
@@ -68,14 +84,14 @@ const VoiceIcon = () => (
 );
 
 const ShieldIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
     <path d="M9 12l2 2 4-4" />
   </svg>
 );
 
 const StarIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FACC15">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
   </svg>
 );
@@ -119,21 +135,21 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <RobotIcon />
-            <span className="text-xl font-bold text-gray-900">Chatassist</span>
+            <RailPrepLogo />
+            <span className="text-xl font-bold text-[#121212]">RailPrep</span>
           </div>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#" className="text-sm font-medium text-gray-900 hover:text-[#7C3AED] transition-colors">Home</a>
-            <a href="#about" className="text-sm font-medium text-gray-600 hover:text-[#7C3AED] transition-colors">About</a>
-            <a href="#features" className="text-sm font-medium text-gray-600 hover:text-[#7C3AED] transition-colors">Features</a>
-            <a href="#pricing" className="text-sm font-medium text-gray-600 hover:text-[#7C3AED] transition-colors">Pricing</a>
-            <a href="#contact" className="text-sm font-medium text-gray-600 hover:text-[#7C3AED] transition-colors">Contact Us</a>
+            <a href="#" className="text-sm font-medium text-[#121212] hover:text-[#E54B7A] transition-colors">Home</a>
+            <a href="#about" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">About</a>
+            <a href="#features" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">Features</a>
+            <a href="#pricing" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">Pricing</a>
+            <a href="#contact" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">Contact Us</a>
           </nav>
 
           {/* CTA Button */}
-          <button className="hidden md:flex items-center gap-2 bg-[#7C3AED] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#6D28D9] transition-colors">
+          <button className="hidden md:flex items-center gap-2 bg-[#E54B7A] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#D63D6A] transition-colors">
             Get 14 Days Free Trial
             <ArrowRightIcon />
           </button>
@@ -161,12 +177,12 @@ const Header = () => {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-100">
             <nav className="flex flex-col gap-4">
-              <a href="#" className="text-sm font-medium text-gray-900">Home</a>
+              <a href="#" className="text-sm font-medium text-[#121212]">Home</a>
               <a href="#about" className="text-sm font-medium text-gray-600">About</a>
               <a href="#features" className="text-sm font-medium text-gray-600">Features</a>
               <a href="#pricing" className="text-sm font-medium text-gray-600">Pricing</a>
               <a href="#contact" className="text-sm font-medium text-gray-600">Contact Us</a>
-              <button className="flex items-center gap-2 bg-[#7C3AED] text-white px-5 py-2.5 rounded-full text-sm font-semibold w-fit">
+              <button className="flex items-center gap-2 bg-[#E54B7A] text-white px-5 py-2.5 rounded-full text-sm font-semibold w-fit">
                 Get 14 Days Free Trial
                 <ArrowRightIcon />
               </button>
@@ -184,13 +200,13 @@ const HeroSection = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-8">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-4 py-2 rounded-full text-sm font-medium text-[#7C3AED] mb-6 shadow-sm animate-fade-in-up">
+        <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-4 py-2 rounded-full text-sm font-medium text-[#E54B7A] mb-6 shadow-sm animate-fade-in-up">
           <SparkleIcon />
           BEST AI TOOL IN 2024
         </div>
 
         {/* Headline */}
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 animate-fade-in-up stagger-1" style={{ opacity: 0 }}>
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#121212] mb-6 animate-fade-in-up stagger-1" style={{ opacity: 0 }}>
           Transform business<br />with AI.
         </h1>
 
@@ -201,7 +217,7 @@ const HeroSection = () => (
         </p>
 
         {/* CTA Button */}
-        <button className="inline-flex items-center gap-2 bg-[#7C3AED] text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-[#6D28D9] transition-all hover:scale-105 shadow-lg shadow-purple-500/25 animate-fade-in-up stagger-3" style={{ opacity: 0 }}>
+        <button className="inline-flex items-center gap-2 bg-[#E54B7A] text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-[#D63D6A] transition-all hover:scale-105 shadow-lg shadow-[#E54B7A]/25 animate-fade-in-up stagger-3" style={{ opacity: 0 }}>
           Get 14 Days Free Trial
           <PlayIcon />
         </button>
@@ -244,7 +260,7 @@ const HeroSection = () => (
                     {Array.from({ length: 30 }).map((_, i) => (
                       <div
                         key={i}
-                        className="w-1 bg-[#7C3AED] rounded-full"
+                        className="w-1 bg-[#E54B7A] rounded-full"
                         style={{ height: `${Math.random() * 100}%`, minHeight: '4px' }}
                       />
                     ))}
@@ -256,7 +272,7 @@ const HeroSection = () => (
                     {Array.from({ length: 30 }).map((_, i) => (
                       <div
                         key={i}
-                        className="w-1 bg-[#7C3AED] rounded-full"
+                        className="w-1 bg-[#E54B7A] rounded-full"
                         style={{ height: `${Math.random() * 100}%`, minHeight: '4px' }}
                       />
                     ))}
@@ -269,7 +285,7 @@ const HeroSection = () => (
                 <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3 max-w-[80%]">
                   <p className="text-sm text-gray-700">We should catch up soon!</p>
                 </div>
-                <div className="bg-[#7C3AED] rounded-2xl rounded-br-md p-3 max-w-[80%] ml-auto">
+                <div className="bg-[#E54B7A] rounded-2xl rounded-br-md p-3 max-w-[80%] ml-auto">
                   <p className="text-sm text-white">Absolutely! Let me know when you're free, and we'll make it happen. Looking forward to it!</p>
                 </div>
               </div>
@@ -300,7 +316,7 @@ const HeroSection = () => (
 const SmartChatbotSection = () => (
   <section id="about" className="py-20 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-16">
+      <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-16">
         Smart chatbot solution for<br />seamless interactions.
       </h2>
 
@@ -308,31 +324,31 @@ const SmartChatbotSection = () => (
         {/* Features List */}
         <div className="space-y-8">
           <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F5F3FF] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
               <BotPersonalityIcon />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Customizable Bot Personality</h3>
-              <p className="text-gray-600 text-sm">One of the standout features of an AI chatbot is its ability to adapt a customizable personality, allowing businesses to align the bot's tone.</p>
+              <h3 className="font-semibold text-[#121212] mb-2">Customizable Bot Personality</h3>
+              <p className="text-gray-600 text-sm">One of the standout features of an AI chatbot SaaS is the ability to tailor the bot's tone and personality to align with your brand.</p>
             </div>
           </div>
 
           <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F5F3FF] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
               <VoiceIcon />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Voice Interaction Capability</h3>
+              <h3 className="font-semibold text-[#121212] mb-2">Voice Interaction Capability</h3>
               <p className="text-gray-600 text-sm">Voice Interaction Capability goes beyond text-based chatting to offer a truly immersive user experience with voice interactions, giving users more options.</p>
             </div>
           </div>
 
           <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F5F3FF] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
               <ShieldIcon />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Secure Data Handling</h3>
+              <h3 className="font-semibold text-[#121212] mb-2">Secure Data Handling</h3>
               <p className="text-gray-600 text-sm">With increasing emphasis on privacy and data compliance, the AI chatbot ensures that all user data is securely stored.</p>
             </div>
           </div>
@@ -341,7 +357,7 @@ const SmartChatbotSection = () => (
         {/* Chat Interface Mockup */}
         <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-full bg-[#7C3AED] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[#E54B7A] flex items-center justify-center">
               <span className="text-white text-xs">AI</span>
             </div>
             <span className="text-sm font-medium text-gray-500">AI assistant</span>
@@ -352,7 +368,7 @@ const SmartChatbotSection = () => (
               <p className="text-sm text-gray-700">Hi, I'm looking for a new laptop for work. Can you help me?</p>
             </div>
 
-            <div className="bg-[#F5F3FF] rounded-2xl p-4">
+            <div className="bg-[#FDE8EF] rounded-2xl p-4">
               <p className="text-sm text-gray-700">Of course! I'd be happy to help. Could you tell me more about what you need? Do you have any specific requirements?</p>
             </div>
 
@@ -361,7 +377,7 @@ const SmartChatbotSection = () => (
             </div>
           </div>
 
-          <button className="mt-6 inline-flex items-center gap-2 bg-[#7C3AED] text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#6D28D9] transition-colors">
+          <button className="mt-6 inline-flex items-center gap-2 bg-[#E54B7A] text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#D63D6A] transition-colors">
             Learn More
           </button>
         </div>
@@ -372,9 +388,9 @@ const SmartChatbotSection = () => (
 
 // Personalized Experience Section
 const PersonalizedSection = () => (
-  <section id="features" className="py-20 bg-[#FAFAFA]">
+  <section id="features" className="py-20 bg-[#F9FAFB]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-4">
+      <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
         Personalized user experience<br />and recommendations.
       </h2>
       <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
@@ -384,22 +400,22 @@ const PersonalizedSection = () => (
       <div className="grid md:grid-cols-3 gap-8">
         {/* Custom Workflows Card */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#F5F3FF] flex items-center justify-center mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2">
+          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <path d="M9 9h6M9 12h4M9 15h2" />
             </svg>
           </div>
-          <h3 className="font-semibold text-gray-900 mb-2">Custom Workflows</h3>
+          <h3 className="font-semibold text-[#121212] mb-2">Custom Workflows</h3>
           <p className="text-gray-600 text-sm mb-4">Multi-step processes like scheduling, tracking, or product recommendations.</p>
 
           {/* Mini Chart UI */}
           <div className="bg-gray-50 rounded-xl p-4">
             <div className="flex items-end gap-2 h-20">
-              <div className="flex-1 bg-[#C4B5FD] rounded-t h-8"></div>
-              <div className="flex-1 bg-[#A78BFA] rounded-t h-12"></div>
-              <div className="flex-1 bg-[#8B5CF6] rounded-t h-16"></div>
-              <div className="flex-1 bg-[#7C3AED] rounded-t h-20"></div>
+              <div className="flex-1 bg-[#FBDCE6] rounded-t h-8"></div>
+              <div className="flex-1 bg-[#F58FB0] rounded-t h-12"></div>
+              <div className="flex-1 bg-[#E8729A] rounded-t h-16"></div>
+              <div className="flex-1 bg-[#E54B7A] rounded-t h-20"></div>
             </div>
             <div className="mt-2 text-xs text-gray-500">Progress tracking</div>
           </div>
@@ -407,36 +423,36 @@ const PersonalizedSection = () => (
 
         {/* Rich Media Support Card */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#F5F3FF] flex items-center justify-center mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2">
+          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <circle cx="8.5" cy="8.5" r="1.5" />
               <path d="M21 15l-5-5L5 21" />
             </svg>
           </div>
-          <h3 className="font-semibold text-gray-900 mb-2">Rich Media Support</h3>
+          <h3 className="font-semibold text-[#121212] mb-2">Rich Media Support</h3>
           <p className="text-gray-600 text-sm mb-4">Handles text, images, videos, and document sharing to enrich user interactions.</p>
 
           {/* Image Generation Grid */}
           <div className="bg-gray-50 rounded-xl p-4">
             <p className="text-xs text-gray-500 mb-2">Image generation</p>
             <div className="grid grid-cols-3 gap-2">
-              <div className="aspect-square bg-gradient-to-br from-[#F5F3FF] to-[#DDD6FE] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#EDE9FE] to-[#C4B5FD] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#DDD6FE] to-[#A78BFA] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#C4B5FD] to-[#8B5CF6] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#A78BFA] to-[#7C3AED] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] rounded-lg"></div>
+              <div className="aspect-square bg-gradient-to-br from-[#FDE8EF] to-[#FBDCE6] rounded-lg"></div>
+              <div className="aspect-square bg-gradient-to-br from-[#FBDCE6] to-[#F58FB0] rounded-lg"></div>
+              <div className="aspect-square bg-gradient-to-br from-[#F58FB0] to-[#E8729A] rounded-lg"></div>
+              <div className="aspect-square bg-gradient-to-br from-[#E8729A] to-[#E54B7A] rounded-lg"></div>
+              <div className="aspect-square bg-gradient-to-br from-[#E54B7A] to-[#D63D6A] rounded-lg"></div>
+              <div className="aspect-square bg-gradient-to-br from-[#D63D6A] to-[#C72F5A] rounded-lg"></div>
             </div>
           </div>
         </div>
 
         {/* Secure Data Handling Card */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#F5F3FF] flex items-center justify-center mb-4">
+          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
             <ShieldIcon />
           </div>
-          <h3 className="font-semibold text-gray-900 mb-2">Secure Data Handling</h3>
+          <h3 className="font-semibold text-[#121212] mb-2">Secure Data Handling</h3>
           <p className="text-gray-600 text-sm mb-4">Ensure compliance with data protection standards like GDPR, HIPAA.</p>
 
           {/* Percentage Charts */}
@@ -446,7 +462,7 @@ const PersonalizedSection = () => (
                 <div className="relative w-16 h-16">
                   <svg className="w-16 h-16 transform -rotate-90">
                     <circle cx="32" cy="32" r="28" fill="none" stroke="#E5E7EB" strokeWidth="4" />
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#7C3AED" strokeWidth="4" strokeDasharray="176" strokeDashoffset="44" strokeLinecap="round" />
+                    <circle cx="32" cy="32" r="28" fill="none" stroke="#E54B7A" strokeWidth="4" strokeDasharray="176" strokeDashoffset="44" strokeLinecap="round" />
                   </svg>
                   <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-gray-700">20+</span>
                 </div>
@@ -455,7 +471,7 @@ const PersonalizedSection = () => (
                 <div className="relative w-16 h-16">
                   <svg className="w-16 h-16 transform -rotate-90">
                     <circle cx="32" cy="32" r="28" fill="none" stroke="#E5E7EB" strokeWidth="4" />
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#A78BFA" strokeWidth="4" strokeDasharray="176" strokeDashoffset="88" strokeLinecap="round" />
+                    <circle cx="32" cy="32" r="28" fill="none" stroke="#F58FB0" strokeWidth="4" strokeDasharray="176" strokeDashoffset="88" strokeLinecap="round" />
                   </svg>
                   <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-gray-700">20+</span>
                 </div>
@@ -464,7 +480,7 @@ const PersonalizedSection = () => (
                 <div className="relative w-16 h-16">
                   <svg className="w-16 h-16 transform -rotate-90">
                     <circle cx="32" cy="32" r="28" fill="none" stroke="#E5E7EB" strokeWidth="4" />
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#C4B5FD" strokeWidth="4" strokeDasharray="176" strokeDashoffset="132" strokeLinecap="round" />
+                    <circle cx="32" cy="32" r="28" fill="none" stroke="#FBDCE6" strokeWidth="4" strokeDasharray="176" strokeDashoffset="132" strokeLinecap="round" />
                   </svg>
                   <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-gray-700">20+</span>
                 </div>
@@ -484,7 +500,7 @@ const AnalyticsSection = () => (
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* World Map Visualization */}
         <div className="relative">
-          <div className="bg-gradient-to-br from-[#F5F3FF] to-white rounded-3xl p-8 relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#FDE8EF] to-white rounded-3xl p-8 relative overflow-hidden">
             {/* Circular World Map */}
             <div className="relative w-64 h-64 mx-auto">
               <div className="absolute inset-0 rounded-full border-2 border-[#E5E7EB] border-dashed"></div>
@@ -492,21 +508,21 @@ const AnalyticsSection = () => (
               <div className="absolute inset-8 rounded-full border-2 border-[#E5E7EB] border-dashed"></div>
 
               {/* Continents/Dots */}
-              <div className="absolute top-8 left-12 w-16 h-8 bg-[#C4B5FD] rounded-full opacity-50"></div>
-              <div className="absolute top-16 right-8 w-12 h-6 bg-[#A78BFA] rounded-full opacity-50"></div>
-              <div className="absolute bottom-16 left-8 w-14 h-8 bg-[#8B5CF6] rounded-full opacity-50"></div>
-              <div className="absolute bottom-8 right-12 w-10 h-5 bg-[#7C3AED] rounded-full opacity-50"></div>
+              <div className="absolute top-8 left-12 w-16 h-8 bg-[#FBDCE6] rounded-full opacity-50"></div>
+              <div className="absolute top-16 right-8 w-12 h-6 bg-[#F58FB0] rounded-full opacity-50"></div>
+              <div className="absolute bottom-16 left-8 w-14 h-8 bg-[#E8729A] rounded-full opacity-50"></div>
+              <div className="absolute bottom-8 right-12 w-10 h-5 bg-[#E54B7A] rounded-full opacity-50"></div>
 
               {/* Location Dots */}
-              <div className="absolute top-10 left-20 w-3 h-3 bg-[#7C3AED] rounded-full animate-pulse"></div>
-              <div className="absolute top-20 right-16 w-3 h-3 bg-[#7C3AED] rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
-              <div className="absolute bottom-20 left-16 w-3 h-3 bg-[#7C3AED] rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-              <div className="absolute bottom-12 right-20 w-3 h-3 bg-[#7C3AED] rounded-full animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+              <div className="absolute top-10 left-20 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse"></div>
+              <div className="absolute top-20 right-16 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+              <div className="absolute bottom-20 left-16 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
+              <div className="absolute bottom-12 right-20 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse" style={{ animationDelay: '1.5s' }}></div>
             </div>
 
             {/* AI Detected Badge */}
             <div className="absolute top-4 left-4 bg-white rounded-lg px-3 py-2 shadow-md flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-[#7C3AED] flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-[#E54B7A] flex items-center justify-center">
                 <span className="text-white text-xs">🤖</span>
               </div>
               <span className="text-xs font-medium text-gray-700">AI Detected</span>
@@ -521,13 +537,13 @@ const AnalyticsSection = () => (
 
         {/* Content */}
         <div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
             Advanced analytics<br />& customer insights.
           </h2>
           <p className="text-gray-600 mb-6">
             The Advanced Analytics & Customer Insights feature empowers businesses to make data-driven decisions by providing a more comprehensive understanding of chatbot performance.
           </p>
-          <a href="#" className="inline-flex items-center gap-2 text-[#7C3AED] font-semibold hover:gap-3 transition-all">
+          <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
             Get Started Now
             <ArrowRightIcon />
           </a>
@@ -539,12 +555,12 @@ const AnalyticsSection = () => (
 
 // Voice to Text Section
 const VoiceToTextSection = () => (
-  <section className="py-20 bg-[#FAFAFA]">
+  <section className="py-20 bg-[#F9FAFB]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* Content */}
         <div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
             Voice to text and text<br />to voice support.
           </h2>
           <p className="text-gray-600 mb-6">
@@ -564,7 +580,7 @@ const VoiceToTextSection = () => (
               <span>Multi-language support</span>
             </li>
           </ul>
-          <a href="#" className="inline-flex items-center gap-2 text-[#7C3AED] font-semibold hover:gap-3 transition-all">
+          <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
             See detailed tour
             <ArrowRightIcon />
           </a>
@@ -578,12 +594,12 @@ const VoiceToTextSection = () => (
           </div>
 
           {/* Waveform */}
-          <div className="bg-[#F5F3FF] rounded-2xl p-6 mb-4">
+          <div className="bg-[#FDE8EF] rounded-2xl p-6 mb-4">
             <div className="flex items-center justify-center gap-1 h-16">
               {Array.from({ length: 40 }).map((_, i) => (
                 <div
                   key={i}
-                  className="w-1 bg-[#7C3AED] rounded-full animate-pulse"
+                  className="w-1 bg-[#E54B7A] rounded-full animate-pulse"
                   style={{
                     height: `${20 + Math.sin(i * 0.5) * 30 + Math.random() * 20}%`,
                     animationDelay: `${i * 0.05}s`
@@ -594,10 +610,19 @@ const VoiceToTextSection = () => (
           </div>
 
           {/* Play Button */}
-          <div className="flex items-center justify-center">
-            <button className="w-14 h-14 rounded-full bg-[#7C3AED] flex items-center justify-center hover:bg-[#6D28D9] transition-colors shadow-lg shadow-purple-500/30">
+          <div className="flex items-center gap-4">
+            <button className="w-12 h-12 rounded-full bg-[#E54B7A] flex items-center justify-center text-white hover:bg-[#D63D6A] transition-colors">
               <PlayIcon />
             </button>
+            <div className="flex-1">
+              <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
+                <div className="h-full w-1/3 bg-[#E54B7A] rounded-full"></div>
+              </div>
+              <div className="flex justify-between mt-1 text-xs text-gray-400">
+                <span>0:12</span>
+                <span>0:45</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -617,13 +642,13 @@ const SentimentSection = () => (
               <span className="text-sm font-medium text-gray-700">Voice Search</span>
             </div>
 
-            <div className="bg-[#F5F3FF] rounded-2xl p-4 mb-4">
+            <div className="bg-[#FDE8EF] rounded-2xl p-4 mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#7C3AED] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-[#E54B7A] flex items-center justify-center">
                   <span className="text-white text-sm">🤖</span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900">Chatassist Sasi</p>
+                  <p className="text-sm font-medium text-[#121212]">RailPrep Sasi</p>
                   <p className="text-xs text-gray-500">AI Assistant</p>
                 </div>
               </div>
@@ -634,9 +659,9 @@ const SentimentSection = () => (
               <input
                 type="text"
                 placeholder="Search or ask anything..."
-                className="w-full bg-gray-50 rounded-full px-5 py-3 text-sm border-0 focus:ring-2 focus:ring-[#7C3AED] pr-12"
+                className="w-full bg-gray-50 rounded-full px-5 py-3 text-sm border-0 focus:ring-2 focus:ring-[#E54B7A] pr-12"
               />
-              <button className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#7C3AED] flex items-center justify-center">
+              <button className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#E54B7A] flex items-center justify-center">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                   <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
                   <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
@@ -648,13 +673,13 @@ const SentimentSection = () => (
 
         {/* Content */}
         <div className="order-1 lg:order-2">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
             Sentiment Analysis &<br />Adaptive Responses
           </h2>
           <p className="text-gray-600 mb-6">
             Sentiment analysis enables the AI chatbot to interpret the emotional tone behind user input—be that frustration, satisfaction, or curiosity—and adjust responses accordingly.
           </p>
-          <a href="#" className="inline-flex items-center gap-2 text-[#7C3AED] font-semibold hover:gap-3 transition-all">
+          <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
             See detailed tour
             <ArrowRightIcon />
           </a>
@@ -671,27 +696,27 @@ const TestimonialsSection = () => {
       name: "Julie Collins",
       title: "Marketing Manager",
       avatar: "👩‍💼",
-      text: "Chatassist has completely transformed how we engage with our customers. Our response time dropped by 80%, and customer satisfaction is at an all-time high.",
+      text: "RailPrep has completely transformed how we engage with our customers. Our response time dropped by 80%, and customer satisfaction is at an all-time high.",
     },
     {
       name: "Mason Phillips",
       title: "Software Developer",
       avatar: "👨‍💻",
-      text: "Chatassist has completely transformed how we communicate with customers. Our teams are more efficient now, and we've cut response time drastically.",
+      text: "RailPrep has completely transformed how we communicate with customers. Our teams are more efficient now, and we've cut response time drastically.",
     },
     {
       name: "Sarah Chen",
       title: "Business Chatbot",
       avatar: "👩‍🔬",
-      text: "Chatassist helped us engage in a more personalized way with our B2B customers. It's a game-changer in building long-term client relationships.",
+      text: "RailPrep helped us engage in a more personalized way with our B2B customers. It's a game-changer in building long-term client relationships.",
     },
   ];
 
   return (
-    <section className="py-20 bg-[#FAFAFA]">
+    <section className="py-20 bg-[#F9FAFB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-4">
-          What users are saying<br />about Chatassist.
+        <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
+          What users are saying<br />about RailPrep.
         </h2>
         <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
           Join thousands of satisfied customers who have transformed their business with our AI chatbot.
@@ -701,11 +726,11 @@ const TestimonialsSection = () => {
           {testimonials.map((testimonial, index) => (
             <div key={index} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-[#F5F3FF] flex items-center justify-center text-2xl">
+                <div className="w-12 h-12 rounded-full bg-[#FDE8EF] flex items-center justify-center text-2xl">
                   {testimonial.avatar}
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                  <p className="font-semibold text-[#121212]">{testimonial.name}</p>
                   <p className="text-sm text-gray-500">{testimonial.title}</p>
                 </div>
               </div>
@@ -754,7 +779,7 @@ const PricingSection = () => {
   return (
     <section id="pricing" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-4">
+        <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
           Plans to power your growth.
         </h2>
         <p className="text-gray-600 text-center max-w-2xl mx-auto mb-8">
@@ -766,21 +791,21 @@ const PricingSection = () => {
           <div className="bg-gray-100 rounded-full p-1 inline-flex">
             <button
               onClick={() => setBillingPeriod('monthly')}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${billingPeriod === 'monthly' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${billingPeriod === 'monthly' ? 'bg-white text-[#121212] shadow-sm' : 'text-gray-600'
                 }`}
             >
               Monthly
             </button>
             <button
               onClick={() => setBillingPeriod('yearly')}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${billingPeriod === 'yearly' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-gray-600'
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${billingPeriod === 'yearly' ? 'bg-[#E54B7A] text-white shadow-sm' : 'text-gray-600'
                 }`}
             >
               Yearly
             </button>
             <button
               onClick={() => setBillingPeriod('lifetime')}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${billingPeriod === 'lifetime' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${billingPeriod === 'lifetime' ? 'bg-white text-[#121212] shadow-sm' : 'text-gray-600'
                 }`}
             >
               Lifetime
@@ -793,15 +818,15 @@ const PricingSection = () => {
             <div
               key={index}
               className={`rounded-2xl p-8 ${plan.highlighted
-                  ? 'bg-[#7C3AED] text-white shadow-xl scale-105'
+                  ? 'bg-[#E54B7A] text-white shadow-xl scale-105'
                   : 'bg-white border border-gray-200 shadow-sm'
                 }`}
             >
-              <h3 className={`text-xl font-semibold mb-2 ${plan.highlighted ? 'text-white' : 'text-gray-900'}`}>
+              <h3 className={`text-xl font-semibold mb-2 ${plan.highlighted ? 'text-white' : 'text-[#121212]'}`}>
                 {plan.name}
               </h3>
               <div className="flex items-baseline gap-1 mb-4">
-                <span className={`text-4xl font-bold ${plan.highlighted ? 'text-white' : 'text-gray-900'}`}>
+                <span className={`text-4xl font-bold ${plan.highlighted ? 'text-white' : 'text-[#121212]'}`}>
                   ${plan.price}
                 </span>
                 <span className={plan.highlighted ? 'text-white/70' : 'text-gray-500'}>/month</span>
@@ -813,9 +838,9 @@ const PricingSection = () => {
               <ul className="space-y-3 mb-8">
                 {plan.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-2">
-                    <div className={`w-5 h-5 rounded-full flex items-center justify-center ${plan.highlighted ? 'bg-white/20' : 'bg-[#F5F3FF]'
+                    <div className={`w-5 h-5 rounded-full flex items-center justify-center ${plan.highlighted ? 'bg-white/20' : 'bg-[#FDE8EF]'
                       }`}>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={plan.highlighted ? 'white' : '#7C3AED'} strokeWidth="3">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={plan.highlighted ? 'white' : '#22C55E'} strokeWidth="3">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </div>
@@ -826,8 +851,8 @@ const PricingSection = () => {
 
               <button
                 className={`w-full py-3 rounded-full font-semibold transition-colors ${plan.highlighted
-                    ? 'bg-white text-[#7C3AED] hover:bg-gray-100'
-                    : 'bg-[#F5F3FF] text-[#7C3AED] hover:bg-[#EDE9FE]'
+                    ? 'bg-white text-[#E54B7A] hover:bg-gray-100'
+                    : 'bg-[#FDE8EF] text-[#E54B7A] hover:bg-[#FBDCE6]'
                   }`}
               >
                 {plan.highlighted ? 'Buy This Premium Plan' : 'Buy This Plan'}
@@ -868,12 +893,12 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#FAFAFA]">
+    <section className="py-20 bg-[#F9FAFB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Left Content */}
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
               Frequently asked<br />questions.
             </h2>
             <p className="text-gray-600">
@@ -892,7 +917,7 @@ const FAQSection = () => {
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
                   className="w-full flex items-center justify-between p-5 text-left"
                 >
-                  <span className="font-medium text-gray-900">{faq.question}</span>
+                  <span className="font-medium text-[#121212]">{faq.question}</span>
                   {openIndex === index ? <MinusIcon /> : <PlusIcon />}
                 </button>
                 {openIndex === index && (
@@ -911,7 +936,7 @@ const FAQSection = () => {
 
 // CTA Section
 const CTASection = () => (
-  <section className="py-20 bg-gradient-to-r from-[#7C3AED] to-[#9333EA] relative overflow-hidden">
+  <section className="py-20 bg-gradient-to-r from-[#E54B7A] to-[#F58FB0] relative overflow-hidden">
     {/* Background Pattern */}
     <div className="absolute inset-0 opacity-10">
       <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
@@ -923,12 +948,12 @@ const CTASection = () => (
         {/* Content */}
         <div className="text-center lg:text-left">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
-            Work faster with<br />Chatassist AI.
+            Work faster with<br />RailPrep AI.
           </h2>
           <p className="text-white/80 mb-8 max-w-md">
-            Join thousands of businesses already using Chatassist to automate customer support, increase sales, and improve team productivity.
+            Join thousands of businesses already using RailPrep to automate customer support, increase sales, and improve team productivity.
           </p>
-          <button className="inline-flex items-center gap-2 bg-white text-[#7C3AED] px-8 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors shadow-lg">
+          <button className="inline-flex items-center gap-2 bg-white text-[#E54B7A] px-8 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors shadow-lg">
             Get 14 Days Free Trial
             <ArrowRightIcon />
           </button>
@@ -944,7 +969,7 @@ const CTASection = () => (
                   <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3">
                     <p className="text-sm text-gray-700">Hello! How can I help you today?</p>
                   </div>
-                  <div className="bg-[#7C3AED] rounded-2xl rounded-br-md p-3 ml-auto max-w-[80%]">
+                  <div className="bg-[#E54B7A] rounded-2xl rounded-br-md p-3 ml-auto max-w-[80%]">
                     <p className="text-sm text-white">I need help with my order</p>
                   </div>
                   <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3">
@@ -975,23 +1000,23 @@ const Footer = () => (
         {/* Logo & Description */}
         <div className="lg:col-span-2">
           <div className="flex items-center gap-2 mb-4">
-            <RobotIcon />
-            <span className="text-xl font-bold text-gray-900">Chatassist</span>
+            <RailPrepLogo />
+            <span className="text-xl font-bold text-[#121212]">RailPrep</span>
           </div>
           <p className="text-gray-600 text-sm mb-6 max-w-xs">
-            Chatassist is a category-defining brand that's helping shape the future of artificial intelligence.
+            RailPrep is a category-defining brand that's helping shape the future of artificial intelligence.
           </p>
           <div className="flex gap-4">
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#7C3AED] hover:text-white transition-colors">
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
               <FacebookIcon />
             </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#7C3AED] hover:text-white transition-colors">
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
               <TwitterIcon />
             </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#7C3AED] hover:text-white transition-colors">
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
               <InstagramIcon />
             </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#7C3AED] hover:text-white transition-colors">
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
               <LinkedInIcon />
             </a>
           </div>
@@ -999,33 +1024,33 @@ const Footer = () => (
 
         {/* Product */}
         <div>
-          <h4 className="font-semibold text-gray-900 mb-4">Product</h4>
+          <h4 className="font-semibold text-[#121212] mb-4">Product</h4>
           <ul className="space-y-3">
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Features</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Releases</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Pricing</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Integrations</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Features</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Releases</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Pricing</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Integrations</a></li>
           </ul>
         </div>
 
         {/* Resources */}
         <div>
-          <h4 className="font-semibold text-gray-900 mb-4">Resources</h4>
+          <h4 className="font-semibold text-[#121212] mb-4">Resources</h4>
           <ul className="space-y-3">
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Blog & News</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Case Studies</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Events</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Blog & News</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Case Studies</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Events</a></li>
           </ul>
         </div>
 
         {/* Company */}
         <div>
-          <h4 className="font-semibold text-gray-900 mb-4">Company</h4>
+          <h4 className="font-semibold text-[#121212] mb-4">Company</h4>
           <ul className="space-y-3">
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">About us</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Privacy policy</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Terms & conditions</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#7C3AED] transition-colors">Changelog</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">About us</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Privacy policy</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Terms & conditions</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Changelog</a></li>
           </ul>
         </div>
       </div>
@@ -1033,7 +1058,7 @@ const Footer = () => (
       {/* Copyright */}
       <div className="pt-8 border-t border-gray-100">
         <p className="text-center text-gray-500 text-sm">
-          © 2024 Chatassist Inc. All rights reserved.
+          © 2024 RailPrep Inc. All rights reserved.
         </p>
       </div>
     </div>
