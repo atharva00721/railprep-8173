@@ -49,11 +49,26 @@ const RailPrepLogo = ({ size = 36 }: { size?: number }) => (
   />
 );
 
-const BotPersonalityIcon = () => (
+const BookIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
-    <circle cx="12" cy="8" r="4" />
-    <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
-    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    <path d="M8 7h8M8 11h6" />
+  </svg>
+);
+
+const BrainIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
+    <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.04" />
+    <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.04" />
+  </svg>
+);
+
+const TargetIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
+    <circle cx="12" cy="12" r="10" />
+    <circle cx="12" cy="12" r="6" />
+    <circle cx="12" cy="12" r="2" />
   </svg>
 );
 
@@ -66,16 +81,26 @@ const VoiceIcon = () => (
   </svg>
 );
 
-const ShieldIcon = () => (
+const ChartIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <path d="M9 12l2 2 4-4" />
+    <path d="M18 20V10M12 20V4M6 20v-6" />
   </svg>
 );
 
 const StarIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="#FACC15">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+  </svg>
+);
+
+const TrainIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
+    <rect x="4" y="3" width="16" height="16" rx="2" />
+    <path d="M4 11h16" />
+    <path d="M12 3v8" />
+    <circle cx="8" cy="15" r="1" />
+    <circle cx="16" cy="15" r="1" />
+    <path d="M8 19l-2 3M16 19l2 3" />
   </svg>
 );
 
@@ -108,6 +133,19 @@ const LinkedInIcon = () => (
   </svg>
 );
 
+const YouTubeIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white" />
+  </svg>
+);
+
+const TelegramIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-8.609 3.33c-2.068.8-4.133 1.598-5.724 2.21a405.15 405.15 0 0 1-2.849 1.09c-.42.147-.99.332-1.473.901-.728.855.044 1.95.044 1.95l3.102 1.028a1.4 1.4 0 0 0 1.482-.223l6.948-5.477c.297-.26.603-.138.556.068-.197.87-5.115 4.898-5.115 4.898-.19.186-.37.48-.327.729l.48 3.13s-.168 1.325.907 0c.653-.809 1.28-1.476 1.603-1.823 1.154.758 2.4 1.581 2.925 1.978.596.449 1.35.52 1.828.006.372-.4.627-1.107.815-1.942a4430.6 4430.6 0 0 0 2.625-12.93c.201-.953-.25-1.716-1.196-1.938z" />
+  </svg>
+);
+
 // Header Component
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -125,7 +163,7 @@ const Header = () => {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             <a href="#" className="text-sm font-medium text-[#121212] hover:text-[#E54B7A] transition-colors">Home</a>
-            <a href="#about" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">About</a>
+            <a href="#courses" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">Courses</a>
             <a href="#features" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">Features</a>
             <a href="#pricing" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">Pricing</a>
             <a href="#contact" className="text-sm font-medium text-gray-600 hover:text-[#E54B7A] transition-colors">Contact Us</a>
@@ -133,7 +171,7 @@ const Header = () => {
 
           {/* CTA Button */}
           <button className="hidden md:flex items-center gap-2 bg-[#E54B7A] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#D63D6A] transition-colors">
-            Get 14 Days Free Trial
+            Start Free Trial
             <ArrowRightIcon />
           </button>
 
@@ -161,12 +199,12 @@ const Header = () => {
           <div className="md:hidden py-4 border-t border-gray-100">
             <nav className="flex flex-col gap-4">
               <a href="#" className="text-sm font-medium text-[#121212]">Home</a>
-              <a href="#about" className="text-sm font-medium text-gray-600">About</a>
+              <a href="#courses" className="text-sm font-medium text-gray-600">Courses</a>
               <a href="#features" className="text-sm font-medium text-gray-600">Features</a>
               <a href="#pricing" className="text-sm font-medium text-gray-600">Pricing</a>
               <a href="#contact" className="text-sm font-medium text-gray-600">Contact Us</a>
               <button className="flex items-center gap-2 bg-[#E54B7A] text-white px-5 py-2.5 rounded-full text-sm font-semibold w-fit">
-                Get 14 Days Free Trial
+                Start Free Trial
                 <ArrowRightIcon />
               </button>
             </nav>
@@ -193,23 +231,23 @@ const HeroSection = () => (
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-4 py-2 rounded-full text-sm font-medium text-[#E54B7A] mb-6 shadow-sm animate-fade-in-up">
           <SparkleIcon />
-          BEST AI TOOL IN 2024
+          INDIA'S #1 RAILWAY EXAM PREP PLATFORM
         </div>
 
         {/* Headline */}
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#121212] mb-6 animate-fade-in-up stagger-1" style={{ opacity: 0 }}>
-          Transform business<br />with AI.
+          Ace Your Railway<br />Exams with AI.
         </h1>
 
         {/* Subtext */}
         <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8 animate-fade-in-up stagger-2" style={{ opacity: 0 }}>
-          AI empowers businesses to make smarter decisions and stay ahead in
-          a competitive market. Make AI your strategic partner.
+          AI-powered preparation for RRB NTPC, Group D, ALP, JE & more.
+          Personalized study plans, unlimited mock tests, and 24/7 doubt solving.
         </p>
 
         {/* CTA Button */}
         <button className="inline-flex items-center gap-2 bg-[#E54B7A] text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-[#D63D6A] transition-all hover:scale-105 shadow-lg shadow-[#E54B7A]/25 animate-fade-in-up stagger-3" style={{ opacity: 0 }}>
-          Get 14 Days Free Trial
+          Start Free Demo Class
           <PlayIcon />
         </button>
       </div>
@@ -230,55 +268,42 @@ const HeroSection = () => (
                 </div>
               </div>
 
-              {/* Camera Icons */}
-              <div className="flex justify-center gap-6 mb-6">
-                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                  <span className="text-gray-400">+</span>
+              {/* Quiz Header */}
+              <div className="bg-[#FDE8EF] rounded-xl p-3 mb-4">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-semibold text-[#E54B7A]">RRB NTPC Mock Test</span>
+                  <span className="text-xs text-gray-500">Q 15/100</span>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                  <span className="text-gray-400">📷</span>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                  <span className="text-gray-400">⚙️</span>
+                <div className="h-2 bg-white rounded-full overflow-hidden">
+                  <div className="h-full w-[15%] bg-[#E54B7A] rounded-full"></div>
                 </div>
               </div>
 
-              {/* Voice Waveforms */}
-              <div className="space-y-3 mb-4">
-                <div className="flex items-center gap-2 bg-gray-50 rounded-full px-4 py-2">
-                  <span className="text-xs text-gray-500">▶ 0:00</span>
-                  <div className="flex-1 flex items-center gap-0.5 h-6">
-                    {Array.from({ length: 30 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="w-1 bg-[#E54B7A] rounded-full"
-                        style={{ height: `${Math.random() * 100}%`, minHeight: '4px' }}
-                      />
-                    ))}
+              {/* Quiz Question */}
+              <div className="mb-4">
+                <p className="text-sm font-medium text-[#121212] mb-3">
+                  भारतीय रेलवे की स्थापना किस वर्ष हुई थी?
+                </p>
+                <div className="space-y-2">
+                  <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700 border-2 border-transparent hover:border-[#E54B7A] cursor-pointer transition-colors">
+                    A) 1847
                   </div>
-                </div>
-                <div className="flex items-center gap-2 bg-gray-50 rounded-full px-4 py-2">
-                  <span className="text-xs text-gray-500">▶ 0:21</span>
-                  <div className="flex-1 flex items-center gap-0.5 h-6">
-                    {Array.from({ length: 30 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="w-1 bg-[#E54B7A] rounded-full"
-                        style={{ height: `${Math.random() * 100}%`, minHeight: '4px' }}
-                      />
-                    ))}
+                  <div className="bg-[#E54B7A] rounded-lg p-3 text-sm text-white">
+                    B) 1853 ✓
+                  </div>
+                  <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
+                    C) 1857
+                  </div>
+                  <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
+                    D) 1860
                   </div>
                 </div>
               </div>
 
-              {/* Chat Messages */}
-              <div className="space-y-3">
-                <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3 max-w-[80%]">
-                  <p className="text-sm text-gray-700">We should catch up soon!</p>
-                </div>
-                <div className="bg-[#E54B7A] rounded-2xl rounded-br-md p-3 max-w-[80%] ml-auto">
-                  <p className="text-sm text-white">Absolutely! Let me know when you're free, and we'll make it happen. Looking forward to it!</p>
-                </div>
+              {/* Performance Mini Card */}
+              <div className="bg-green-50 rounded-lg p-2 flex items-center gap-2">
+                <span className="text-green-600 text-xs">✓ Correct!</span>
+                <span className="text-xs text-gray-500">+4 marks</span>
               </div>
             </div>
           </div>
@@ -289,26 +314,40 @@ const HeroSection = () => (
 
       {/* Trusted By */}
       <div className="mt-16 text-center animate-fade-in-up stagger-5" style={{ opacity: 0 }}>
-        <p className="text-sm text-gray-500 mb-6">Trusted by 10,000+ founders & business owners.</p>
-        <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
-          <span className="text-lg font-semibold text-gray-800">🔷 Nietzsche</span>
-          <span className="text-lg font-semibold text-gray-800">🍴 Epicurious</span>
-          <span className="text-lg font-semibold text-gray-800">☁️ CloudWatch</span>
-          <span className="text-lg font-semibold text-gray-800">⚡ Acme Corp</span>
-          <span className="text-lg font-semibold text-gray-800">📐 Polymath</span>
-          <span className="text-lg font-semibold text-gray-800">📸 Craftgram</span>
+        <p className="text-sm text-gray-500 mb-6">Trusted by 50,000+ Railway Exam Aspirants</p>
+        <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10">
+          <div className="text-center">
+            <div className="text-2xl font-bold text-[#E54B7A]">50K+</div>
+            <div className="text-xs text-gray-500">Students</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-[#E54B7A]">2500+</div>
+            <div className="text-xs text-gray-500">Selections</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-[#E54B7A]">100+</div>
+            <div className="text-xs text-gray-500">AIR in Top 100</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-[#E54B7A]">10L+</div>
+            <div className="text-xs text-gray-500">Tests Taken</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-[#E54B7A]">4.9★</div>
+            <div className="text-xs text-gray-500">Rating</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 );
 
-// Smart Chatbot Section
-const SmartChatbotSection = () => (
-  <section id="about" className="py-20 bg-white">
+// AI Doubt Solving Section (formerly Smart Chatbot)
+const AIDoubtSection = () => (
+  <section id="courses" className="py-20 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-16">
-        Smart chatbot solution for<br />seamless interactions.
+        AI-Powered Doubt Solving<br />for Railway Exams
       </h2>
 
       <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -316,31 +355,31 @@ const SmartChatbotSection = () => (
         <div className="space-y-8">
           <div className="flex gap-4">
             <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
-              <BotPersonalityIcon />
+              <BrainIcon />
             </div>
             <div>
-              <h3 className="font-semibold text-[#121212] mb-2">Customizable Bot Personality</h3>
-              <p className="text-gray-600 text-sm">One of the standout features of an AI chatbot SaaS is the ability to tailor the bot's tone and personality to align with your brand.</p>
+              <h3 className="font-semibold text-[#121212] mb-2">24/7 AI Tutor</h3>
+              <p className="text-gray-600 text-sm">Get instant answers to your doubts anytime. Our AI tutor understands railway exam patterns and explains concepts in Hindi & English.</p>
             </div>
           </div>
 
           <div className="flex gap-4">
             <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
-              <VoiceIcon />
+              <TargetIcon />
             </div>
             <div>
-              <h3 className="font-semibold text-[#121212] mb-2">Voice Interaction Capability</h3>
-              <p className="text-gray-600 text-sm">Voice Interaction Capability goes beyond text-based chatting to offer a truly immersive user experience with voice interactions, giving users more options.</p>
+              <h3 className="font-semibold text-[#121212] mb-2">Instant Doubt Resolution</h3>
+              <p className="text-gray-600 text-sm">Ask questions via text, voice, or image. Get step-by-step solutions with detailed explanations for GK, Math, Reasoning & more.</p>
             </div>
           </div>
 
           <div className="flex gap-4">
             <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center flex-shrink-0">
-              <ShieldIcon />
+              <ChartIcon />
             </div>
             <div>
-              <h3 className="font-semibold text-[#121212] mb-2">Secure Data Handling</h3>
-              <p className="text-gray-600 text-sm">With increasing emphasis on privacy and data compliance, the AI chatbot ensures that all user data is securely stored.</p>
+              <h3 className="font-semibold text-[#121212] mb-2">Exam Pattern Analysis</h3>
+              <p className="text-gray-600 text-sm">AI analyzes previous year papers and identifies high-weightage topics. Focus on what matters most for RRB NTPC, Group D, ALP, JE exams.</p>
             </div>
           </div>
         </div>
@@ -349,27 +388,34 @@ const SmartChatbotSection = () => (
         <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-8 h-8 rounded-full bg-[#E54B7A] flex items-center justify-center">
-              <span className="text-white text-xs">AI</span>
+              <span className="text-white text-xs">🤖</span>
             </div>
-            <span className="text-sm font-medium text-gray-500">AI assistant</span>
+            <span className="text-sm font-medium text-gray-500">RailPrep AI Tutor</span>
           </div>
 
           <div className="space-y-4">
             <div className="bg-gray-50 rounded-2xl p-4">
-              <p className="text-sm text-gray-700">Hi, I'm looking for a new laptop for work. Can you help me?</p>
+              <p className="text-sm text-gray-700">भारत में पहली रेल कहाँ से कहाँ तक चली थी? Please explain in detail.</p>
             </div>
 
             <div className="bg-[#FDE8EF] rounded-2xl p-4">
-              <p className="text-sm text-gray-700">Of course! I'd be happy to help. Could you tell me more about what you need? Do you have any specific requirements?</p>
+              <p className="text-sm text-gray-700 mb-2"><strong>Answer:</strong> भारत में पहली रेल 16 अप्रैल 1853 को मुंबई से ठाणे के बीच चली थी।</p>
+              <p className="text-sm text-gray-700 mb-2">📌 <strong>Key Points:</strong></p>
+              <ul className="text-sm text-gray-700 list-disc list-inside space-y-1">
+                <li>Distance: 34 km</li>
+                <li>Engine Name: Sahib, Sultan & Sindh</li>
+                <li>Governor General: Lord Dalhousie</li>
+              </ul>
+              <p className="text-xs text-[#E54B7A] mt-2">🎯 This topic appears in 80% of RRB exams!</p>
             </div>
 
             <div className="bg-gray-50 rounded-2xl p-4">
-              <p className="text-sm text-gray-700">I need something powerful...</p>
+              <p className="text-sm text-gray-700">What are the different railway zones?</p>
             </div>
           </div>
 
           <button className="mt-6 inline-flex items-center gap-2 bg-[#E54B7A] text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#D63D6A] transition-colors">
-            Learn More
+            Try AI Tutor Free
           </button>
         </div>
       </div>
@@ -377,104 +423,109 @@ const SmartChatbotSection = () => (
   </section>
 );
 
-// Personalized Experience Section
+// Personalized Study Section
 const PersonalizedSection = () => (
   <section id="features" className="py-20 bg-[#F9FAFB]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
-        Personalized user experience<br />and recommendations.
+        Personalized Study Plans<br />& Practice Tests
       </h2>
       <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
-        Deliver tailored experiences that adapt to each user's preferences and behavior.
+        AI creates a customized learning path based on your strengths, weaknesses, and target exam date.
       </p>
 
       <div className="grid md:grid-cols-3 gap-8">
-        {/* Custom Workflows Card */}
+        {/* Custom Study Plans Card */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
           <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M9 9h6M9 12h4M9 15h2" />
-            </svg>
+            <BookIcon />
           </div>
-          <h3 className="font-semibold text-[#121212] mb-2">Custom Workflows</h3>
-          <p className="text-gray-600 text-sm mb-4">Multi-step processes like scheduling, tracking, or product recommendations.</p>
+          <h3 className="font-semibold text-[#121212] mb-2">Custom Study Plans</h3>
+          <p className="text-gray-600 text-sm mb-4">Personalized daily schedules based on your available time and target exam. Cover all subjects systematically.</p>
 
-          {/* Mini Chart UI */}
+          {/* Study Progress UI */}
           <div className="bg-gray-50 rounded-xl p-4">
-            <div className="flex items-end gap-2 h-20">
-              <div className="flex-1 bg-[#FBDCE6] rounded-t h-8"></div>
-              <div className="flex-1 bg-[#F58FB0] rounded-t h-12"></div>
-              <div className="flex-1 bg-[#E8729A] rounded-t h-16"></div>
-              <div className="flex-1 bg-[#E54B7A] rounded-t h-20"></div>
-            </div>
-            <div className="mt-2 text-xs text-gray-500">Progress tracking</div>
-          </div>
-        </div>
-
-        {/* Rich Media Support Card */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E54B7A" strokeWidth="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <path d="M21 15l-5-5L5 21" />
-            </svg>
-          </div>
-          <h3 className="font-semibold text-[#121212] mb-2">Rich Media Support</h3>
-          <p className="text-gray-600 text-sm mb-4">Handles text, images, videos, and document sharing to enrich user interactions.</p>
-
-          {/* Image Generation Grid */}
-          <div className="bg-gray-50 rounded-xl p-4">
-            <p className="text-xs text-gray-500 mb-2">Image generation</p>
-            <div className="grid grid-cols-3 gap-2">
-              <div className="aspect-square bg-gradient-to-br from-[#FDE8EF] to-[#FBDCE6] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#FBDCE6] to-[#F58FB0] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#F58FB0] to-[#E8729A] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#E8729A] to-[#E54B7A] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#E54B7A] to-[#D63D6A] rounded-lg"></div>
-              <div className="aspect-square bg-gradient-to-br from-[#D63D6A] to-[#C72F5A] rounded-lg"></div>
+            <div className="space-y-3">
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-gray-600">General Knowledge</span>
+                  <span className="text-[#E54B7A]">75%</span>
+                </div>
+                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="h-full w-[75%] bg-[#E54B7A] rounded-full"></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-gray-600">Mathematics</span>
+                  <span className="text-[#F58FB0]">60%</span>
+                </div>
+                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="h-full w-[60%] bg-[#F58FB0] rounded-full"></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-gray-600">Reasoning</span>
+                  <span className="text-[#FBDCE6]">45%</span>
+                </div>
+                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="h-full w-[45%] bg-[#E8729A] rounded-full"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Secure Data Handling Card */}
+        {/* Mock Tests Card */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
           <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
-            <ShieldIcon />
+            <TargetIcon />
           </div>
-          <h3 className="font-semibold text-[#121212] mb-2">Secure Data Handling</h3>
-          <p className="text-gray-600 text-sm mb-4">Ensure compliance with data protection standards like GDPR, HIPAA.</p>
+          <h3 className="font-semibold text-[#121212] mb-2">Unlimited Mock Tests</h3>
+          <p className="text-gray-600 text-sm mb-4">Practice with exam-pattern tests for RRB NTPC, Group D, ALP, JE. Get detailed performance analysis.</p>
 
-          {/* Percentage Charts */}
+          {/* Mock Test Preview */}
           <div className="bg-gray-50 rounded-xl p-4">
-            <div className="flex justify-between">
-              <div className="text-center">
-                <div className="relative w-16 h-16">
-                  <svg className="w-16 h-16 transform -rotate-90">
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#E5E7EB" strokeWidth="4" />
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#E54B7A" strokeWidth="4" strokeDasharray="176" strokeDashoffset="44" strokeLinecap="round" />
-                  </svg>
-                  <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-gray-700">20+</span>
-                </div>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-gray-100">
+                <span className="text-xs font-medium text-gray-700">RRB NTPC Mock #45</span>
+                <span className="text-xs text-green-600">92/100</span>
               </div>
-              <div className="text-center">
-                <div className="relative w-16 h-16">
-                  <svg className="w-16 h-16 transform -rotate-90">
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#E5E7EB" strokeWidth="4" />
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#F58FB0" strokeWidth="4" strokeDasharray="176" strokeDashoffset="88" strokeLinecap="round" />
-                  </svg>
-                  <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-gray-700">20+</span>
-                </div>
+              <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-gray-100">
+                <span className="text-xs font-medium text-gray-700">Group D Practice Set</span>
+                <span className="text-xs text-[#E54B7A]">85/100</span>
               </div>
-              <div className="text-center">
-                <div className="relative w-16 h-16">
-                  <svg className="w-16 h-16 transform -rotate-90">
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#E5E7EB" strokeWidth="4" />
-                    <circle cx="32" cy="32" r="28" fill="none" stroke="#FBDCE6" strokeWidth="4" strokeDasharray="176" strokeDashoffset="132" strokeLinecap="round" />
-                  </svg>
-                  <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-gray-700">20+</span>
-                </div>
+              <div className="flex items-center justify-between bg-white rounded-lg p-2 border border-[#E54B7A]">
+                <span className="text-xs font-medium text-[#E54B7A]">+ 500 More Tests</span>
+                <span className="text-xs text-[#E54B7A]">→</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Previous Year Questions Card */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
+          <div className="w-12 h-12 rounded-xl bg-[#FDE8EF] flex items-center justify-center mb-4">
+            <TrainIcon />
+          </div>
+          <h3 className="font-semibold text-[#121212] mb-2">Previous Year Questions</h3>
+          <p className="text-gray-600 text-sm mb-4">10+ years of curated PYQs with detailed solutions. Understand exam patterns and repeated topics.</p>
+
+          {/* PYQ Stats */}
+          <div className="bg-gray-50 rounded-xl p-4">
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="bg-white rounded-lg p-2">
+                <div className="text-lg font-bold text-[#E54B7A]">15K+</div>
+                <div className="text-xs text-gray-500">Questions</div>
+              </div>
+              <div className="bg-white rounded-lg p-2">
+                <div className="text-lg font-bold text-[#E54B7A]">10+</div>
+                <div className="text-xs text-gray-500">Years</div>
+              </div>
+              <div className="bg-white rounded-lg p-2">
+                <div className="text-lg font-bold text-[#E54B7A]">All</div>
+                <div className="text-xs text-gray-500">Exams</div>
               </div>
             </div>
           </div>
@@ -484,44 +535,55 @@ const PersonalizedSection = () => (
   </section>
 );
 
-// Advanced Analytics Section
+// Performance Analytics Section (formerly Advanced Analytics)
 const AnalyticsSection = () => (
   <section className="py-20 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
-        {/* World Map Visualization */}
+        {/* Performance Visualization */}
         <div className="relative">
           <div className="bg-gradient-to-br from-[#FDE8EF] to-white rounded-3xl p-8 relative overflow-hidden">
-            {/* Circular World Map */}
-            <div className="relative w-64 h-64 mx-auto">
-              <div className="absolute inset-0 rounded-full border-2 border-[#E5E7EB] border-dashed"></div>
-              <div className="absolute inset-4 rounded-full border-2 border-[#E5E7EB] border-dashed"></div>
-              <div className="absolute inset-8 rounded-full border-2 border-[#E5E7EB] border-dashed"></div>
-
-              {/* Continents/Dots */}
-              <div className="absolute top-8 left-12 w-16 h-8 bg-[#FBDCE6] rounded-full opacity-50"></div>
-              <div className="absolute top-16 right-8 w-12 h-6 bg-[#F58FB0] rounded-full opacity-50"></div>
-              <div className="absolute bottom-16 left-8 w-14 h-8 bg-[#E8729A] rounded-full opacity-50"></div>
-              <div className="absolute bottom-8 right-12 w-10 h-5 bg-[#E54B7A] rounded-full opacity-50"></div>
-
-              {/* Location Dots */}
-              <div className="absolute top-10 left-20 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse"></div>
-              <div className="absolute top-20 right-16 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
-              <div className="absolute bottom-20 left-16 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-              <div className="absolute bottom-12 right-20 w-3 h-3 bg-[#E54B7A] rounded-full animate-pulse" style={{ animationDelay: '1.5s' }}></div>
-            </div>
-
-            {/* AI Detected Badge */}
-            <div className="absolute top-4 left-4 bg-white rounded-lg px-3 py-2 shadow-md flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-[#E54B7A] flex items-center justify-center">
-                <span className="text-white text-xs">🤖</span>
+            {/* India Map with Performance */}
+            <div className="relative">
+              {/* All India Rank Card */}
+              <div className="bg-white rounded-xl p-4 shadow-md mb-4">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-medium text-gray-700">Your All India Rank</span>
+                  <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">↑ 234 positions</span>
+                </div>
+                <div className="text-3xl font-bold text-[#E54B7A]">AIR 1,247</div>
+                <div className="text-xs text-gray-500">out of 50,000 students</div>
               </div>
-              <span className="text-xs font-medium text-gray-700">AI Detected</span>
+
+              {/* Topic-wise Performance */}
+              <div className="bg-white rounded-xl p-4 shadow-md">
+                <span className="text-sm font-medium text-gray-700 mb-3 block">Topic-wise Analysis</span>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span className="text-xs text-gray-600 flex-1">General Awareness</span>
+                    <span className="text-xs font-semibold text-green-600">Strong</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <span className="text-xs text-gray-600 flex-1">Arithmetic</span>
+                    <span className="text-xs font-semibold text-yellow-600">Average</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                    <span className="text-xs text-gray-600 flex-1">Reasoning</span>
+                    <span className="text-xs font-semibold text-red-600">Needs Work</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Accent Localizations Label */}
-            <div className="mt-4 text-center">
-              <span className="text-sm font-medium text-gray-700">Accent Localizations</span>
+            {/* Performance Badge */}
+            <div className="absolute top-4 right-4 bg-white rounded-lg px-3 py-2 shadow-md flex items-center gap-2">
+              <div className="w-6 h-6 rounded-full bg-[#E54B7A] flex items-center justify-center">
+                <span className="text-white text-xs">📊</span>
+              </div>
+              <span className="text-xs font-medium text-gray-700">Live Analytics</span>
             </div>
           </div>
         </div>
@@ -529,13 +591,31 @@ const AnalyticsSection = () => (
         {/* Content */}
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-            Advanced analytics<br />& customer insights.
+            Track Your Progress<br />with AI Analytics
           </h2>
           <p className="text-gray-600 mb-6">
-            The Advanced Analytics & Customer Insights feature empowers businesses to make data-driven decisions by providing a more comprehensive understanding of chatbot performance.
+            Get detailed insights into your preparation with AI-powered analytics. Compare your performance with toppers, identify weak areas, and get personalized improvement suggestions.
           </p>
+          <ul className="space-y-3 mb-6">
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>All India Rank comparison</span>
+            </li>
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>Topic-wise strength analysis</span>
+            </li>
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>Time management insights</span>
+            </li>
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>Accuracy & speed metrics</span>
+            </li>
+          </ul>
           <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
-            Get Started Now
+            View Sample Report
             <ArrowRightIcon />
           </a>
         </div>
@@ -544,56 +624,65 @@ const AnalyticsSection = () => (
   </section>
 );
 
-// Voice to Text Section
-const VoiceToTextSection = () => (
+// Audio Learning Section (formerly Voice to Text)
+const AudioLearningSection = () => (
   <section className="py-20 bg-[#F9FAFB]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* Content */}
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-            Voice to text and text<br />to voice support.
+            Learn On-The-Go<br />with Audio Lessons
           </h2>
           <p className="text-gray-600 mb-6">
-            A chatbot excels not only in text-based interactions but also in voice capabilities, offering users more ways to communicate.
+            Turn your commute into study time! Listen to audio lessons, ask doubts via voice, and revise while traveling. Perfect for aspirants with busy schedules.
           </p>
           <ul className="space-y-3 mb-6">
             <li className="flex items-center gap-2 text-gray-600">
               <CheckIcon />
-              <span>Real-time voice recognition</span>
+              <span>500+ audio lessons in Hindi & English</span>
             </li>
             <li className="flex items-center gap-2 text-gray-600">
               <CheckIcon />
-              <span>Natural language processing</span>
+              <span>Voice-based doubt asking</span>
             </li>
             <li className="flex items-center gap-2 text-gray-600">
               <CheckIcon />
-              <span>Multi-language support</span>
+              <span>Download for offline listening</span>
+            </li>
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>Current affairs daily audio updates</span>
             </li>
           </ul>
           <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
-            See detailed tour
+            Browse Audio Library
             <ArrowRightIcon />
           </a>
         </div>
 
-        {/* AI Voice Card */}
+        {/* Audio Player Card */}
         <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 max-w-md mx-auto lg:ml-auto">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-medium text-gray-700">AI Voice</span>
-            <span className="text-xs text-gray-400">Assistant preview</span>
+            <span className="text-sm font-medium text-gray-700">Railway GK Audio</span>
+            <span className="text-xs text-gray-400">Chapter 5 of 20</span>
+          </div>
+
+          <div className="bg-[#FDE8EF] rounded-2xl p-4 mb-4">
+            <p className="text-sm font-medium text-[#121212] mb-2">भारतीय रेलवे का इतिहास</p>
+            <p className="text-xs text-gray-500">History of Indian Railways • 15 min</p>
           </div>
 
           {/* Waveform */}
-          <div className="bg-[#FDE8EF] rounded-2xl p-6 mb-4">
-            <div className="flex items-center justify-center gap-1 h-16">
+          <div className="bg-gray-50 rounded-xl p-4 mb-4">
+            <div className="flex items-center justify-center gap-1 h-12">
               {Array.from({ length: 40 }).map((_, i) => (
                 <div
                   key={i}
-                  className="w-1 bg-[#E54B7A] rounded-full animate-pulse"
+                  className="w-1 bg-[#E54B7A] rounded-full"
                   style={{
                     height: `${20 + Math.sin(i * 0.5) * 30 + Math.random() * 20}%`,
-                    animationDelay: `${i * 0.05}s`
+                    opacity: i < 15 ? 1 : 0.3
                   }}
                 />
               ))}
@@ -607,11 +696,11 @@ const VoiceToTextSection = () => (
             </button>
             <div className="flex-1">
               <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
-                <div className="h-full w-1/3 bg-[#E54B7A] rounded-full"></div>
+                <div className="h-full w-[35%] bg-[#E54B7A] rounded-full"></div>
               </div>
               <div className="flex justify-between mt-1 text-xs text-gray-400">
-                <span>0:12</span>
-                <span>0:45</span>
+                <span>5:12</span>
+                <span>15:00</span>
               </div>
             </div>
           </div>
@@ -621,43 +710,43 @@ const VoiceToTextSection = () => (
   </section>
 );
 
-// Sentiment Analysis Section
-const SentimentSection = () => (
+// Smart Learning Section (formerly Sentiment Analysis)
+const SmartLearningSection = () => (
   <section className="py-20 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
-        {/* Voice Search Card */}
+        {/* Smart Quiz Card */}
         <div className="order-2 lg:order-1">
           <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 max-w-md mx-auto lg:mr-auto">
             <div className="mb-4">
-              <span className="text-sm font-medium text-gray-700">Voice Search</span>
+              <span className="text-sm font-medium text-gray-700">Adaptive Quiz</span>
             </div>
 
             <div className="bg-[#FDE8EF] rounded-2xl p-4 mb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-[#E54B7A] flex items-center justify-center">
-                  <span className="text-white text-sm">🤖</span>
+                  <span className="text-white text-sm">🧠</span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-[#121212]">RailPrep Sasi</p>
-                  <p className="text-xs text-gray-500">AI Assistant</p>
+                  <p className="text-sm font-medium text-[#121212]">RailPrep AI</p>
+                  <p className="text-xs text-gray-500">Adapting to your level...</p>
                 </div>
               </div>
             </div>
 
-            {/* Search Input */}
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search or ask anything..."
-                className="w-full bg-gray-50 rounded-full px-5 py-3 text-sm border-0 focus:ring-2 focus:ring-[#E54B7A] pr-12"
-              />
-              <button className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#E54B7A] flex items-center justify-center">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                </svg>
-              </button>
+            {/* Difficulty Adjustment */}
+            <div className="space-y-3 mb-4">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-gray-500">Question Difficulty</span>
+                <span className="text-[#E54B7A] font-medium">Medium → Hard</span>
+              </div>
+              <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-full w-[70%] bg-gradient-to-r from-green-400 via-yellow-400 to-[#E54B7A] rounded-full"></div>
+              </div>
+            </div>
+
+            <div className="bg-green-50 rounded-xl p-3 text-xs text-green-700">
+              <span className="font-medium">🎯 Great progress!</span> You've mastered basic questions. Moving to advanced level for better preparation.
             </div>
           </div>
         </div>
@@ -665,13 +754,27 @@ const SentimentSection = () => (
         {/* Content */}
         <div className="order-1 lg:order-2">
           <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-            Sentiment Analysis &<br />Adaptive Responses
+            Smart Learning &<br />Adaptive Tests
           </h2>
           <p className="text-gray-600 mb-6">
-            Sentiment analysis enables the AI chatbot to interpret the emotional tone behind user input—be that frustration, satisfaction, or curiosity—and adjust responses accordingly.
+            Our AI continuously analyzes your performance and adapts question difficulty in real-time. If you're scoring well, it challenges you more. Struggling? It provides more practice on weak topics.
           </p>
+          <ul className="space-y-3 mb-6">
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>Auto-adjusts difficulty based on accuracy</span>
+            </li>
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>Identifies and focuses on weak topics</span>
+            </li>
+            <li className="flex items-center gap-2 text-gray-600">
+              <CheckIcon />
+              <span>Personalized revision recommendations</span>
+            </li>
+          </ul>
           <a href="#" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
-            See detailed tour
+            Take Adaptive Test
             <ArrowRightIcon />
           </a>
         </div>
@@ -684,22 +787,22 @@ const SentimentSection = () => (
 const TestimonialsSection = () => {
   const testimonials = [
     {
-      name: "Julie Collins",
-      title: "Marketing Manager",
-      avatar: "👩‍💼",
-      text: "RailPrep has completely transformed how we engage with our customers. Our response time dropped by 80%, and customer satisfaction is at an all-time high.",
+      name: "Rahul Sharma",
+      title: "RRB NTPC Selected - AIR 156",
+      avatar: "👨‍🎓",
+      text: "RailPrep's AI tutor helped me clear doubts at 2 AM before my exam! The mock tests were exactly like the real exam. Got selected in my first attempt. Highly recommend!",
     },
     {
-      name: "Mason Phillips",
-      title: "Software Developer",
-      avatar: "👨‍💻",
-      text: "RailPrep has completely transformed how we communicate with customers. Our teams are more efficient now, and we've cut response time drastically.",
+      name: "Priya Patel",
+      title: "RRB Group D Selected",
+      avatar: "👩‍🎓",
+      text: "As a working professional, I could only study at night. RailPrep's audio lessons and offline mode helped me prepare during commute. Cracked Group D in 6 months!",
     },
     {
-      name: "Sarah Chen",
-      title: "Business Chatbot",
-      avatar: "👩‍🔬",
-      text: "RailPrep helped us engage in a more personalized way with our B2B customers. It's a game-changer in building long-term client relationships.",
+      name: "Amit Kumar",
+      title: "RRB ALP Selected - AIR 89",
+      avatar: "👨‍💼",
+      text: "The previous year questions analysis showed me exactly which topics to focus on. The AI predicted 70% of my actual exam questions! Worth every rupee spent.",
     },
   ];
 
@@ -707,10 +810,10 @@ const TestimonialsSection = () => {
     <section className="py-20 bg-[#F9FAFB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
-          What users are saying<br />about RailPrep.
+          Success Stories from<br />RailPrep Students
         </h2>
         <p className="text-gray-600 text-center max-w-2xl mx-auto mb-16">
-          Join thousands of satisfied customers who have transformed their business with our AI chatbot.
+          Join thousands of successful candidates who cracked railway exams with RailPrep's AI-powered preparation.
         </p>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -722,7 +825,7 @@ const TestimonialsSection = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-[#121212]">{testimonial.name}</p>
-                  <p className="text-sm text-gray-500">{testimonial.title}</p>
+                  <p className="text-sm text-[#E54B7A] font-medium">{testimonial.title}</p>
                 </div>
               </div>
               <div className="flex gap-1 mb-4">
@@ -745,24 +848,24 @@ const PricingSection = () => {
 
   const plans = [
     {
-      name: "Standard",
-      price: billingPeriod === 'monthly' ? 199 : billingPeriod === 'yearly' ? 149 : 999,
-      description: "Best for startups, SMBs, and entrepreneurs looking for an AI chatbot for sales.",
-      features: ["Unlimited chats", "Basic analytics", "Email support", "5 team members", "API access"],
+      name: "Basic",
+      price: billingPeriod === 'monthly' ? 299 : billingPeriod === 'yearly' ? 199 : 999,
+      description: "Perfect for beginners starting their railway exam preparation journey.",
+      features: ["All video lectures", "5 mock tests/month", "Basic analytics", "Email support", "Mobile app access"],
       highlighted: false,
     },
     {
-      name: "Premium",
-      price: billingPeriod === 'monthly' ? 250 : billingPeriod === 'yearly' ? 199 : 1499,
-      description: "Perfect for growing businesses needing all the features to scale their operations.",
-      features: ["Everything in Standard", "Advanced analytics", "Priority support", "Unlimited team members", "Custom integrations", "White labeling"],
+      name: "Pro",
+      price: billingPeriod === 'monthly' ? 599 : billingPeriod === 'yearly' ? 399 : 1999,
+      description: "Most popular! Complete preparation with AI tutor and unlimited practice.",
+      features: ["Everything in Basic", "Unlimited mock tests", "24/7 AI doubt solving", "Detailed analytics", "Previous year papers", "Audio lessons", "Priority support"],
       highlighted: true,
     },
     {
-      name: "Enterprise",
-      price: billingPeriod === 'monthly' ? 399 : billingPeriod === 'yearly' ? 299 : 2499,
-      description: "Large-scale business, enterprises, and agencies. A full customizable experience.",
-      features: ["Everything in Premium", "Dedicated account manager", "SLA guarantee", "Custom development", "On-premise deployment", "Advanced security"],
+      name: "Coaching",
+      price: billingPeriod === 'monthly' ? 1999 : billingPeriod === 'yearly' ? 1499 : 4999,
+      description: "For coaching centers and institutes. Bulk access with admin dashboard.",
+      features: ["Everything in Pro", "Admin dashboard", "Student progress tracking", "Custom branding", "Bulk seat discount", "Dedicated account manager", "API access"],
       highlighted: false,
     },
   ];
@@ -771,10 +874,10 @@ const PricingSection = () => {
     <section id="pricing" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#121212] mb-4">
-          Plans to power your growth.
+          Affordable Plans for Every Aspirant
         </h2>
         <p className="text-gray-600 text-center max-w-2xl mx-auto mb-8">
-          All of the flexible plans tailored to fuel your business's growth at every stage.
+          Invest in your future. Our plans are designed to be accessible to every railway exam aspirant.
         </p>
 
         {/* Billing Toggle */}
@@ -792,7 +895,7 @@ const PricingSection = () => {
               className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${billingPeriod === 'yearly' ? 'bg-[#E54B7A] text-white shadow-sm' : 'text-gray-600'
                 }`}
             >
-              Yearly
+              Yearly (Save 33%)
             </button>
             <button
               onClick={() => setBillingPeriod('lifetime')}
@@ -818,7 +921,7 @@ const PricingSection = () => {
               </h3>
               <div className="flex items-baseline gap-1 mb-4">
                 <span className={`text-4xl font-bold ${plan.highlighted ? 'text-white' : 'text-[#121212]'}`}>
-                  ${plan.price}
+                  ₹{plan.price}
                 </span>
                 <span className={plan.highlighted ? 'text-white/70' : 'text-gray-500'}>/month</span>
               </div>
@@ -846,7 +949,7 @@ const PricingSection = () => {
                     : 'bg-[#FDE8EF] text-[#E54B7A] hover:bg-[#FBDCE6]'
                   }`}
               >
-                {plan.highlighted ? 'Buy This Premium Plan' : 'Buy This Plan'}
+                {plan.highlighted ? 'Start Pro Plan' : 'Get Started'}
               </button>
             </div>
           ))}
@@ -862,24 +965,24 @@ const FAQSection = () => {
 
   const faqs = [
     {
-      question: "What is an AI chatbot SaaS?",
-      answer: "An AI chatbot SaaS is a cloud-based software solution that enables businesses to deploy intelligent conversational agents on their websites, apps, or communication channels without managing infrastructure.",
+      question: "Which railway exams does RailPrep cover?",
+      answer: "RailPrep covers all major railway exams including RRB NTPC, RRB Group D, RRB ALP (Assistant Loco Pilot), RRB JE (Junior Engineer), RRB Technician, RPF, and more. Our content is regularly updated as per the latest syllabus and exam patterns.",
     },
     {
-      question: "Is it difficult to set up an AI chatbot?",
-      answer: "Not at all! Our platform is designed with simplicity in mind. You can have your chatbot up and running in minutes with our intuitive no-code builder and pre-built templates.",
+      question: "Is the content available in Hindi?",
+      answer: "Yes! All our content including video lectures, mock tests, and AI tutor responses are available in both Hindi and English. You can switch languages anytime based on your preference.",
     },
     {
-      question: "What is the cost of an AI chatbot SaaS?",
-      answer: "Our pricing starts at $199/month for the Standard plan. We offer flexible plans to accommodate businesses of all sizes, from startups to enterprises.",
+      question: "How accurate are the mock tests?",
+      answer: "Our mock tests are designed by ex-railway exam toppers and follow the exact exam pattern with same time limits, marking scheme, and difficulty level. 70% of our students report that actual exam questions were similar to our mocks.",
     },
     {
-      question: "How scalable is the chatbot?",
-      answer: "Our chatbot is built on cloud infrastructure that automatically scales to handle millions of conversations simultaneously, ensuring consistent performance during peak times.",
+      question: "Can I access content offline?",
+      answer: "Yes! With our mobile app, you can download video lectures, audio lessons, and practice sets for offline access. Perfect for studying during travel or in areas with poor internet connectivity.",
     },
     {
-      question: "Is the chatbot available 24/7?",
-      answer: "Yes! Your AI chatbot never sleeps. It's available around the clock to engage with customers, answer questions, and provide support whenever they need it.",
+      question: "What is your refund policy?",
+      answer: "We offer a 7-day money-back guarantee if you're not satisfied with our platform. Simply contact our support team within 7 days of purchase for a full refund, no questions asked.",
     },
   ];
 
@@ -890,11 +993,15 @@ const FAQSection = () => {
           {/* Left Content */}
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#121212] mb-6">
-              Frequently asked<br />questions.
+              Frequently Asked<br />Questions
             </h2>
-            <p className="text-gray-600">
-              Find answers to common questions about our AI chatbot platform. Can't find what you're looking for? Feel free to contact our support team.
+            <p className="text-gray-600 mb-6">
+              Have questions about RailPrep? Find answers to common queries about our railway exam preparation platform. Still have questions? We're here to help!
             </p>
+            <a href="#contact" className="inline-flex items-center gap-2 text-[#E54B7A] font-semibold hover:gap-3 transition-all">
+              Contact Support
+              <ArrowRightIcon />
+            </a>
           </div>
 
           {/* FAQ Accordion */}
@@ -939,15 +1046,21 @@ const CTASection = () => (
         {/* Content */}
         <div className="text-center lg:text-left">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
-            Work faster with<br />RailPrep AI.
+            Start Your Railway<br />Journey Today!
           </h2>
           <p className="text-white/80 mb-8 max-w-md">
-            Join thousands of businesses already using RailPrep to automate customer support, increase sales, and improve team productivity.
+            Join 50,000+ successful aspirants who cleared railway exams with RailPrep. Your dream government job is just one click away.
           </p>
-          <button className="inline-flex items-center gap-2 bg-white text-[#E54B7A] px-8 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors shadow-lg">
-            Get 14 Days Free Trial
-            <ArrowRightIcon />
-          </button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <button className="inline-flex items-center justify-center gap-2 bg-white text-[#E54B7A] px-8 py-4 rounded-full text-base font-semibold hover:bg-gray-100 transition-colors shadow-lg">
+              Start Free Trial
+              <ArrowRightIcon />
+            </button>
+            <button className="inline-flex items-center justify-center gap-2 bg-transparent text-white px-8 py-4 rounded-full text-base font-semibold border-2 border-white/50 hover:bg-white/10 transition-colors">
+              Watch Demo
+              <PlayIcon />
+            </button>
+          </div>
         </div>
 
         {/* Phone Mockup */}
@@ -955,23 +1068,32 @@ const CTASection = () => (
           <div className="bg-white rounded-[2.5rem] p-3 shadow-2xl">
             <div className="bg-gray-100 rounded-[2rem] overflow-hidden">
               <div className="bg-white p-4 min-h-[300px]">
-                {/* Chat Messages */}
-                <div className="space-y-3">
-                  <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3">
-                    <p className="text-sm text-gray-700">Hello! How can I help you today?</p>
+                {/* Success Message */}
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                    <span className="text-3xl">🎉</span>
                   </div>
-                  <div className="bg-[#E54B7A] rounded-2xl rounded-br-md p-3 ml-auto max-w-[80%]">
-                    <p className="text-sm text-white">I need help with my order</p>
-                  </div>
-                  <div className="bg-gray-100 rounded-2xl rounded-bl-md p-3">
-                    <p className="text-sm text-gray-700">I'd be happy to help! Can you provide your order number?</p>
+                  <h3 className="text-lg font-bold text-[#121212] mb-2">Congratulations!</h3>
+                  <p className="text-sm text-gray-600 mb-4">You scored 92/100 in<br />RRB NTPC Mock Test #45</p>
+                  <div className="bg-[#FDE8EF] rounded-xl p-3">
+                    <p className="text-xs text-[#E54B7A] font-medium">Your All India Rank: 234</p>
+                    <p className="text-xs text-gray-500">out of 12,453 students</p>
                   </div>
                 </div>
 
-                {/* Input */}
-                <div className="mt-4">
-                  <div className="bg-gray-50 rounded-full px-4 py-2 text-sm text-gray-400">
-                    Type a message...
+                {/* Quick Stats */}
+                <div className="grid grid-cols-3 gap-2 mt-4">
+                  <div className="text-center bg-gray-50 rounded-lg p-2">
+                    <div className="text-sm font-bold text-[#E54B7A]">92%</div>
+                    <div className="text-xs text-gray-500">Accuracy</div>
+                  </div>
+                  <div className="text-center bg-gray-50 rounded-lg p-2">
+                    <div className="text-sm font-bold text-[#E54B7A]">45m</div>
+                    <div className="text-xs text-gray-500">Time</div>
+                  </div>
+                  <div className="text-center bg-gray-50 rounded-lg p-2">
+                    <div className="text-sm font-bold text-green-600">↑15</div>
+                    <div className="text-xs text-gray-500">Rank</div>
                   </div>
                 </div>
               </div>
@@ -995,32 +1117,32 @@ const Footer = () => (
             <span className="text-xl font-bold text-[#121212]">RailPrep</span>
           </div>
           <p className="text-gray-600 text-sm mb-6 max-w-xs">
-            RailPrep is a category-defining brand that's helping shape the future of artificial intelligence.
+            India's #1 AI-powered railway exam preparation platform. Helping aspirants achieve their dream of a government railway job.
           </p>
           <div className="flex gap-4">
             <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
-              <FacebookIcon />
+              <YouTubeIcon />
             </a>
             <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
-              <TwitterIcon />
+              <TelegramIcon />
             </a>
             <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
               <InstagramIcon />
             </a>
             <a href="#" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-[#E54B7A] hover:text-white transition-colors">
-              <LinkedInIcon />
+              <TwitterIcon />
             </a>
           </div>
         </div>
 
-        {/* Product */}
+        {/* Courses */}
         <div>
-          <h4 className="font-semibold text-[#121212] mb-4">Product</h4>
+          <h4 className="font-semibold text-[#121212] mb-4">Courses</h4>
           <ul className="space-y-3">
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Features</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Releases</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Pricing</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Integrations</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">RRB NTPC</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">RRB Group D</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">RRB ALP</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">RRB JE</a></li>
           </ul>
         </div>
 
@@ -1028,9 +1150,10 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold text-[#121212] mb-4">Resources</h4>
           <ul className="space-y-3">
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Blog & News</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Case Studies</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Events</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Mock Tests</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Previous Papers</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Study Material</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Current Affairs</a></li>
           </ul>
         </div>
 
@@ -1038,10 +1161,10 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold text-[#121212] mb-4">Company</h4>
           <ul className="space-y-3">
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">About us</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Privacy policy</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Terms & conditions</a></li>
-            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Changelog</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">About Us</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Success Stories</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Privacy Policy</a></li>
+            <li><a href="#" className="text-gray-600 text-sm hover:text-[#E54B7A] transition-colors">Terms of Service</a></li>
           </ul>
         </div>
       </div>
@@ -1049,7 +1172,7 @@ const Footer = () => (
       {/* Copyright */}
       <div className="pt-8 border-t border-gray-100">
         <p className="text-center text-gray-500 text-sm">
-          © 2024 RailPrep Inc. All rights reserved.
+          © 2024 RailPrep. All rights reserved. Made with ❤️ for Railway Aspirants.
         </p>
       </div>
     </div>
@@ -1063,11 +1186,11 @@ function Index() {
       <Header />
       <main>
         <HeroSection />
-        <SmartChatbotSection />
+        <AIDoubtSection />
         <PersonalizedSection />
         <AnalyticsSection />
-        <VoiceToTextSection />
-        <SentimentSection />
+        <AudioLearningSection />
+        <SmartLearningSection />
         <TestimonialsSection />
         <PricingSection />
         <FAQSection />
